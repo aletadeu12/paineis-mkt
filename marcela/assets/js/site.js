@@ -24,6 +24,7 @@
   /* ---------- topo com borda ao rolar + barra fixa no celular ---------- */
   var topo = $('.topo'), barra = $('.barra-cta'), contato = $('#contato'), hero = $('.hero');
   var contatoVisivel = false;
+  var waFlut = CFG.whatsapp ? $('.wa-flutuante') : null;
   function aoRolar() {
     var y = window.scrollY || window.pageYOffset;
     if (topo) topo.classList.toggle('is-rolado', y > 8);
@@ -31,6 +32,7 @@
       var passouHero = y > hero.offsetTop + hero.offsetHeight - 120;
       barra.classList.toggle('is-visivel', passouHero && !contatoVisivel);
     }
+    if (waFlut && hero) waFlut.classList.toggle('is-visivel', y > hero.offsetTop + hero.offsetHeight - 200);
   }
   if ('IntersectionObserver' in window && contato) {
     new IntersectionObserver(function (e) { contatoVisivel = e[0].isIntersecting; aoRolar(); }, { threshold: 0.05 }).observe(contato);

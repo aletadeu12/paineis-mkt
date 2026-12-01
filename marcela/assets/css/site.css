@@ -27,7 +27,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 
 body {
@@ -122,6 +122,7 @@ strong { font-weight: 700; }
 @media (max-width: 860px) { .nav { display: none; } }
 .topo .btn--sm, .marca__cargo { white-space: nowrap; }
 @media (max-width: 480px) {
+  html { scroll-padding-top: 64px; }
   .topo__in { height: 64px; gap: 12px; }
   .topo .btn--sm { padding: 10px 16px; font-size: 13px; }
   .marca__nome { font-size: 19px; }
@@ -404,6 +405,27 @@ strong { font-weight: 700; }
 .form__ok p:last-child { color: var(--tinta-2); margin: 0; }
 .form.is-enviado > :not(.form__ok) { display: none; }
 
+/* garantias e alternativa de WhatsApp abaixo do Enviar (01/12/2026) */
+.ico-wa { width: 18px; height: 18px; flex: none; }
+.form__garantias { display: none; margin: -6px 0 0; text-align: center; font-size: 13px; line-height: 1.5; color: var(--tinta-2); }
+.form__alt { margin: 0; text-align: center; font-size: 14.5px; }
+.form__alt { line-height: 1.6; }
+.form__alt a { color: var(--tinta-2); text-decoration: none; }
+.form__alt a .ico-wa { vertical-align: -4px; margin-right: 6px; }
+.form__alt a strong { white-space: nowrap; color: var(--verde); border-bottom: 2px solid var(--oliva); padding-bottom: 1px; }
+.form__alt a .ico-wa { color: var(--verde); }
+.form__alt a:hover strong { color: var(--verde-escuro); }
+
+/* celular: formulário sobe para a primeira tela */
+@media (max-width: 760px) {
+  .contato { padding-top: 36px; }
+  .contato .titulo { font-size: 30px; }
+  .contato .secao__lead { margin-bottom: 0; }
+  .contato__lista { display: none; }
+  .contato__in { gap: 22px; }
+  .form__garantias { display: block; }
+}
+
 @media (max-width: 900px) { .contato__in { grid-template-columns: 1fr; } }
 
 /* ---------- rodapé ---------- */
@@ -426,8 +448,39 @@ strong { font-weight: 700; }
   transform: translateY(110%); transition: transform .25s ease;
   display: none;
 }
+.barra-cta .btn { flex: 1; min-width: 0; white-space: nowrap; padding-left: 16px; padding-right: 16px; }
+.barra-cta__wa {
+  flex: none; width: 52px; height: 52px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--verde); color: var(--creme); text-decoration: none;
+}
+.barra-cta__wa .ico-wa { width: 26px; height: 26px; }
+
+/* ---------- WhatsApp flutuante (computador/tablet) ---------- */
+.wa-flutuante {
+  position: fixed; right: 24px; bottom: 24px; z-index: 60;
+  width: 58px; height: 58px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--verde); color: var(--creme); text-decoration: none;
+  box-shadow: 0 10px 28px -8px rgba(18, 74, 39, .55), 0 0 0 3px rgba(248, 245, 238, .9);
+  opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease, background .15s ease;
+}
+.wa-flutuante.is-visivel { opacity: 1; transform: none; pointer-events: auto; }
+.wa-flutuante:hover { background: var(--verde-escuro); }
+.wa-flutuante .ico-wa { width: 28px; height: 28px; }
+.wa-flutuante__tip {
+  position: absolute; right: calc(100% + 12px); top: 50%; transform: translate(6px, -50%);
+  white-space: nowrap; padding: 9px 14px; border-radius: 999px;
+  background: var(--creme); color: var(--verde-escuro); font-weight: 700; font-size: 14px;
+  box-shadow: var(--sombra); border: 1px solid var(--cinza);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+}
+.wa-flutuante:hover .wa-flutuante__tip, .wa-flutuante:focus-visible .wa-flutuante__tip { opacity: 1; transform: translate(0, -50%); }
+
 @media (max-width: 760px) {
-  .barra-cta { display: block; }
+  .wa-flutuante { display: none !important; }
+  .barra-cta { display: flex; gap: 10px; align-items: center; }
   .barra-cta.is-visivel { transform: translateY(0); }
   body { padding-bottom: 84px; }
 }
