@@ -13,7 +13,7 @@
  */
 window.SITE_CONFIG = {
   leadEndpoint: 'https://script.google.com/macros/s/AKfycbw-JgAs3xZlBymfVaFhFhb1SQojon7OKdQQKZi49ObcBGymE7JWkaH1AFgfUXuHouTA/exec',
-  whatsapp: '',
+  whatsapp: '5511976150563',
   instagram: 'https://www.instagram.com/marcelapinheirogf/',
   instagramHandle: '@marcelapinheirogf',
   siteUrl: 'https://aletadeu12.github.io/paineis-mkt/marcela/'
