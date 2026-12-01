@@ -67,7 +67,15 @@ $copies = @(
     @{ label = "Cartao digital (logo ADFly)";   src = "$CLIENTES\BPMF\CARTAO-DIGITAL\logo-adfly.png";   dst = "$REPO_DIR\alexandre\logo-adfly.png" },
     @{ label = "Cartao digital (logo TRACAO)";  src = "$CLIENTES\BPMF\CARTAO-DIGITAL\logo-tracao.png";  dst = "$REPO_DIR\alexandre\logo-tracao.png" },
     @{ label = "Cartao digital (logo AleChef)"; src = "$CLIENTES\BPMF\CARTAO-DIGITAL\logo-alechef.png"; dst = "$REPO_DIR\alexandre\logo-alechef.png" },
-    @{ label = "Cartao digital (logo BPMF)";    src = "$CLIENTES\BPMF\CARTAO-DIGITAL\logo-bpmf.png";    dst = "$REPO_DIR\alexandre\logo-bpmf.png" }
+    @{ label = "Cartao digital (logo BPMF)";    src = "$CLIENTES\BPMF\CARTAO-DIGITAL\logo-bpmf.png";    dst = "$REPO_DIR\alexandre\logo-bpmf.png" },
+    # Site da Marcela (captura de leads) -- fonte: Marcela-Pinheiro-GF\SITE-MARCELA (_backend e LEIA-ME NAO vao)
+    @{ label = "Site Marcela (pagina)";      src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\index.html";                   dst = "$REPO_DIR\marcela\index.html" },
+    @{ label = "Site Marcela (privacidade)"; src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\politica-privacidade.html";    dst = "$REPO_DIR\marcela\politica-privacidade.html" },
+    @{ label = "Site Marcela (css)";         src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\css\site.css";          dst = "$REPO_DIR\marcela\assets\css\site.css" },
+    @{ label = "Site Marcela (config)";      src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\js\config.js";          dst = "$REPO_DIR\marcela\assets\js\config.js" },
+    @{ label = "Site Marcela (js)";          src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\js\site.js";            dst = "$REPO_DIR\marcela\assets\js\site.js" },
+    @{ label = "Site Marcela (retrato)";     src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\img\marcela-retrato.jpg"; dst = "$REPO_DIR\marcela\assets\img\marcela-retrato.jpg" },
+    @{ label = "Site Marcela (favicon)";     src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\img\favicon.svg";       dst = "$REPO_DIR\marcela\assets\img\favicon.svg" }
     # -- NOVOS CLIENTES: adicionar aqui ------------------------------------
     # Padrao: @{ label="[Nome]"; src="$CLIENTES\[SIGLA]\painel-[sigla].html"; dst="$REPO_DIR\[sigla]\index.html" }
     # Depois criar novo site Netlify apontando para publish dir = "[sigla]"
