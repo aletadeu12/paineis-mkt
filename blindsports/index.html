@@ -29,6 +29,9 @@
   .regras li{margin:.35rem 0}
   .aviso-info{border:3px solid var(--azul-escuro);background:#e3f6f8}
   .aviso-info p{margin:.5rem 0}
+  .conferir{border:3px solid #128c4a;background:#effaf3;border-radius:12px;padding:1rem 1.1rem;margin-top:1rem}
+  .previa{white-space:pre-wrap;background:#fff;border:2px solid #9aa2a4;border-radius:8px;padding:.9rem 1rem;font-size:1rem;line-height:1.55}
+  .botoes-conf{display:flex;flex-direction:column;gap:.75rem}
   .aviso{border-left:6px solid var(--vermelho);background:#fff4f2;padding:.75rem 1rem;border-radius:6px;margin:.75rem 0}
   label,legend{font-weight:700}
   fieldset{border:2px solid #d5dadb;border-radius:10px;margin:.9rem 0;padding:.6rem .9rem .8rem}
@@ -159,8 +162,19 @@
       </div>
 
       <p id="msg-erro" class="erro" role="alert"></p>
-      <button type="button" class="btn-zap" id="enviar">Enviar pedido para a Renata no WhatsApp</button>
-      <p class="dica">O WhatsApp abre com o pedido já escrito para o número (11) 97647-8110. Confira e envie. Depois faça o PIX no aplicativo do seu banco e mande o comprovante nessa mesma conversa. Esta página não recebe pagamento e não guarda seus dados.</p>
+      <button type="button" class="btn-zap" id="enviar">Revisar pedido antes de enviar</button>
+      <p class="dica">Antes de abrir o WhatsApp, a página mostra o pedido inteiro para você conferir. Esta página não recebe pagamento e não guarda seus dados.</p>
+
+      <section id="conferir" class="conferir" aria-labelledby="conferir-t" hidden>
+        <h3 id="conferir-t" tabindex="-1">Confira seu pedido</h3>
+        <p>Esta é exatamente a mensagem que vai para a Renata. Confira nome, peças, tamanhos e o valor total.</p>
+        <div id="previa" class="previa"></div>
+        <p><strong>A mensagem enviada fica guardada no seu WhatsApp.</strong> Ela é o registro do seu pedido: guarde a conversa. Depois de enviar, faça o PIX no aplicativo do seu banco e mande o comprovante nessa mesma conversa.</p>
+        <div class="botoes-conf">
+          <button type="button" class="btn-zap" id="confirmar">Está certo: abrir o WhatsApp da Renata</button>
+          <button type="button" class="btn-sec" id="corrigir">Voltar e corrigir</button>
+        </div>
+      </section>
       <p><button type="button" class="btn-sec" id="limpar">Limpar pedido</button></p>
     </div>
   </section>
@@ -437,6 +451,7 @@
   function salvar(){try{localStorage.setItem("bs-carrinho",JSON.stringify(carrinho));}catch(e){}}
 
   function render(){
+    if($("conferir")){ $("conferir").hidden = true; $("enviar").hidden = false; }
     var ol = $("itens"); ol.innerHTML="";
     $("vazio").hidden = carrinho.length>0;
     carrinho.forEach(function(i){
@@ -473,8 +488,18 @@
     var e = $("msg-erro"); e.textContent="";
     if(!$("cli-nome").value.trim()){ e.textContent="Preencha seu nome no item 1 antes de enviar."; $("cli-nome").focus(); return; }
     if(!carrinho.length){ e.textContent="Adicione pelo menos uma peça antes de enviar."; $("produtos-t").focus(); return; }
-    window.open("https://wa.me/"+ZAP+"?text="+encodeURIComponent(mensagem()),"_blank","noopener");
+    $("previa").textContent = mensagem().replace(/\*/g,"");
+    $("conferir").hidden = false; $("enviar").hidden = true;
+    $("conferir-t").focus();
   });
+  function fecharConferencia(){ $("conferir").hidden = true; $("enviar").hidden = false; }
+  $("confirmar").addEventListener("click",function(){
+    window.open("https://wa.me/"+ZAP+"?text="+encodeURIComponent(mensagem()),"_blank","noopener");
+    anunciar("WhatsApp aberto com o seu pedido. Envie a mensagem, faça o PIX no app do banco e mande o comprovante na mesma conversa.");
+  });
+  $("corrigir").addEventListener("click",function(){ fecharConferencia(); $("produtos-t").focus(); });
+  ["cli-nome","cli-tel"].forEach(function(id){ $(id).addEventListener("input",fecharConferencia); });
+  document.querySelectorAll('input[name="cli-papel"]').forEach(function(r){ r.addEventListener("change",fecharConferencia); });
 
   $("copiar").addEventListener("click",function(){
     var chave = $("chave").textContent;
