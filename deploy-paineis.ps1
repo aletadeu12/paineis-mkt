@@ -82,6 +82,12 @@ $copies = @(
     # ----------------------------------------------------------------------
 )
 
+# Pedido de roupas do Instituto Blind Sports -- fonte: BPMF\BLINDSPORTS-PEDIDOS (pagina + pasta img)
+$copies += @{ label = "Blind Sports pedidos (pagina)"; src = "$CLIENTES\BPMF\BLINDSPORTS-PEDIDOS\index.html"; dst = "$REPO_DIR\blindsports\index.html" }
+Get-ChildItem "$CLIENTES\BPMF\BLINDSPORTS-PEDIDOS\img" -Filter *.jpg -ErrorAction SilentlyContinue | ForEach-Object {
+    $copies += @{ label = "Blind Sports pedidos ($($_.Name))"; src = $_.FullName; dst = "$REPO_DIR\blindsports\img\$($_.Name)" }
+}
+
 foreach ($c in $copies) {
     if (Test-Path $c.src) {
         $dir = Split-Path $c.dst -Parent
