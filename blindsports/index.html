@@ -27,6 +27,8 @@
   h3{font-size:1.2rem;margin:0 0 .25rem}
   .caixa{background:var(--papel);border:2px solid #d5dadb;border-radius:12px;padding:1.1rem 1.2rem;margin:0 0 1rem}
   .regras li{margin:.35rem 0}
+  .aviso-info{border:3px solid var(--azul-escuro);background:#e3f6f8}
+  .aviso-info p{margin:.5rem 0}
   .aviso{border-left:6px solid var(--vermelho);background:#fff4f2;padding:.75rem 1rem;border-radius:6px;margin:.75rem 0}
   label,legend{font-weight:700}
   fieldset{border:2px solid #d5dadb;border-radius:10px;margin:.9rem 0;padding:.6rem .9rem .8rem}
@@ -93,11 +95,18 @@
 <main id="conteudo">
   <section aria-labelledby="como">
     <h2 id="como">Como funciona</h2>
+    <div class="caixa aviso-info" role="note" aria-labelledby="sobre-t">
+      <h3 id="sobre-t">Esta página só organiza o seu pedido</h3>
+      <p>Ela não é uma loja e não recebe pagamento. Serve para você montar o pedido sem erro e mandar tudo por escrito para a Renata no WhatsApp.</p>
+      <p><strong>Não guardamos nenhum dado seu.</strong> Nada do que você preenche vai para o Instituto, nem para nenhum sistema. Seu pedido só sai daqui quando você mesmo envia a mensagem no WhatsApp. O rascunho fica salvo apenas neste celular ou computador, até você limpar o pedido.</p>
+      <p><strong>O PIX é feito no aplicativo do seu banco</strong>, não nesta página. Depois, envie o comprovante no mesmo WhatsApp da Renata.</p>
+    </div>
     <div class="caixa">
       <ol class="regras">
         <li>Escolha as peças nesta página. O total aparece no fim, já com os acréscimos.</li>
-        <li>Pague antes, por PIX, na chave <strong>blindsportsbrasil@gmail.com</strong>.</li>
-        <li>Toque em <strong>Enviar pedido para a Renata</strong>. O WhatsApp abre com o pedido escrito. Mande junto o comprovante do PIX.</li>
+        <li>Toque em <strong>Enviar pedido para a Renata</strong>. O WhatsApp abre com o pedido escrito. Confira e envie.</li>
+        <li>No aplicativo do seu banco, faça o PIX do valor total para a chave <strong>blindsportsbrasil@gmail.com</strong>.</li>
+        <li>Mande o comprovante do PIX no mesmo WhatsApp da Renata.</li>
         <li>Seu nome só entra na lista depois do pagamento.</li>
         <li>O pedido vai para a Fennix quando juntar 10 peças. Depois disso, a entrega leva cerca de 30 dias.</li>
       </ol>
@@ -145,13 +154,13 @@
       <p class="meta" id="pecas">0 peças</p>
 
       <div class="pix">
-        <span>Chave PIX (e-mail): <code id="chave">blindsportsbrasil@gmail.com</code></span>
+        <span>Para pagar no app do seu banco, chave PIX (e-mail): <code id="chave">blindsportsbrasil@gmail.com</code></span>
         <button type="button" class="btn-sec" id="copiar">Copiar chave PIX</button>
       </div>
 
       <p id="msg-erro" class="erro" role="alert"></p>
       <button type="button" class="btn-zap" id="enviar">Enviar pedido para a Renata no WhatsApp</button>
-      <p class="dica">O WhatsApp abre com o pedido já escrito para o número (11) 97647-8110. Confira, envie e mande o comprovante do PIX em seguida.</p>
+      <p class="dica">O WhatsApp abre com o pedido já escrito para o número (11) 97647-8110. Confira e envie. Depois faça o PIX no aplicativo do seu banco e mande o comprovante nessa mesma conversa. Esta página não recebe pagamento e não guarda seus dados.</p>
       <p><button type="button" class="btn-sec" id="limpar">Limpar pedido</button></p>
     </div>
   </section>
@@ -166,7 +175,7 @@
 <div id="anuncio" class="sr" aria-live="polite" aria-atomic="true"></div>
 
 <footer>
-  <p>Instituto Blind Sports. Pedidos somente pelo WhatsApp da Renata. Uniformes produzidos pela Fennix.</p>
+  <p>Esta página não guarda dados e não recebe pagamentos: é só um organizador de pedidos. Instituto Blind Sports. Pedidos somente pelo WhatsApp da Renata. Uniformes produzidos pela Fennix.</p>
 </footer>
 
 <script>
@@ -456,7 +465,7 @@
     L.push("");
     carrinho.forEach(function(i,k){ L.push((k+1)+") "+i.qtd+"x "+i.titulo+(i.detalhes?" · "+i.detalhes:"")+" — "+brl(i.unit*i.qtd)); });
     L.push(""); L.push("Peças: "+totalPecas()); L.push("*Total: "+brl(totalGeral())+"*");
-    L.push(""); L.push("PIX para blindsportsbrasil@gmail.com. Envio o comprovante em seguida.");
+    L.push(""); L.push("Vou fazer o PIX pelo app do banco (chave blindsportsbrasil@gmail.com) e envio o comprovante aqui.");
     return L.join("\n");
   }
 
