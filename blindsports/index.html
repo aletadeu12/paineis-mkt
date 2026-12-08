@@ -4,89 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pedido de roupas · Instituto Blind Sports</title>
-<meta name="description" content="Monte seu pedido de roupas do Instituto Blind Sports, veja o total e envie para a Renata pelo WhatsApp.">
+<meta name="description" content="Faça seu pedido de roupas do Instituto Blind Sports: escolha as peças, veja o total e envie.">
 <style>
-  :root{
-    --tinta:#141414; --papel:#ffffff; --fundo:#f3f5f5; --azul:#7CCDD6; --azul-escuro:#0e5d66;
-    --vermelho:#c8321f; --borda:#5c6366; --foco:#ffbf00; --ok:#0b6b2f;
-  }
+  :root{--tinta:#141414;--papel:#fff;--fundo:#f3f5f5;--azul:#7CCDD6;--azul-escuro:#0e5d66;--vermelho:#c8321f;--borda:#5c6366;--foco:#ffbf00;--ok:#0b6b2f}
   *{box-sizing:border-box}
   html{font-size:112.5%}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:var(--fundo);line-height:1.5}
-  a{color:var(--azul-escuro)}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:var(--fundo);line-height:1.5;padding-bottom:5rem}
   :focus-visible{outline:4px solid var(--foco);outline-offset:2px}
-  .pular{position:absolute;left:-9999px;top:0;background:var(--tinta);color:#fff;padding:.75rem 1rem;z-index:10}
-  .pular:focus{left:1rem;top:1rem}
-  header{background:var(--tinta);color:#fff;padding:2rem 1rem 1.5rem;border-bottom:8px solid var(--vermelho)}
-  header .wrap{max-width:860px;margin:0 auto}
+  header{background:var(--tinta);color:#fff;padding:1.8rem 1rem 1.4rem;border-bottom:8px solid var(--vermelho)}
+  header .wrap,main{max-width:760px;margin:0 auto}
   header p.marca{margin:0;color:var(--azul);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
-  h1{margin:.25rem 0 .5rem;font-size:2rem;line-height:1.15}
-  header p.lema{margin:0;font-size:1.05rem;opacity:.9}
-  main{max-width:860px;margin:0 auto;padding:1rem}
-  h2{font-size:1.45rem;margin:2.2rem 0 .75rem;line-height:1.2}
-  h3{font-size:1.2rem;margin:0 0 .25rem}
-  .caixa{background:var(--papel);border:2px solid #d5dadb;border-radius:12px;padding:1.1rem 1.2rem;margin:0 0 1rem}
-  .regras li{margin:.35rem 0}
-  .aviso-info{border:3px solid var(--azul-escuro);background:#e3f6f8}
-  .aviso-info p{margin:.5rem 0}
-  .conferir{border:3px solid #128c4a;background:#effaf3;border-radius:12px;padding:1rem 1.1rem;margin-top:1rem}
-  .previa{white-space:pre-wrap;background:#fff;border:2px solid #9aa2a4;border-radius:8px;padding:.9rem 1rem;font-size:1rem;line-height:1.55}
-  .botoes-conf{display:flex;flex-direction:column;gap:.75rem}
-  .aviso{border-left:6px solid var(--vermelho);background:#fff4f2;padding:.75rem 1rem;border-radius:6px;margin:.75rem 0}
+  h1{margin:.25rem 0 .4rem;font-size:2rem;line-height:1.15}
+  header p.lema{margin:0;opacity:.9}
+  main{padding:1rem}
+  h2{font-size:1.4rem;margin:2rem 0 .7rem;line-height:1.2}
+  h3{font-size:1.15rem;margin:0 0 .5rem}
+  .caixa{background:var(--papel);border:2px solid #d5dadb;border-radius:12px;padding:1rem 1.15rem;margin:0 0 1rem}
+  .info{border:3px solid var(--azul-escuro);background:#e3f6f8}
+  .info p,.info li{margin:.4rem 0}
+  .info ul{padding-left:1.2rem;margin:.4rem 0}
   label,legend{font-weight:700}
-  fieldset{border:2px solid #d5dadb;border-radius:10px;margin:.9rem 0;padding:.6rem .9rem .8rem}
+  fieldset{border:2px solid #d5dadb;border-radius:10px;margin:.8rem 0;padding:.5rem .85rem .75rem}
   legend{padding:0 .35rem}
   .opcoes{display:flex;flex-wrap:wrap;gap:.5rem}
-  .opcao{display:flex;align-items:center;gap:.5rem;border:2px solid var(--borda);border-radius:8px;padding:.55rem .8rem;background:#fff;font-weight:600;cursor:pointer;min-height:48px}
+  .opcao{display:flex;align-items:center;gap:.5rem;border:2px solid var(--borda);border-radius:8px;padding:.5rem .8rem;background:#fff;font-weight:600;cursor:pointer;min-height:48px}
   .opcao input{width:22px;height:22px;margin:0;accent-color:var(--azul-escuro)}
   .opcao:has(input:checked){background:#e3f6f8;border-color:var(--azul-escuro)}
-  input[type=text],input[type=tel],select,input[type=number]{font:inherit;width:100%;max-width:420px;padding:.65rem .75rem;border:2px solid var(--borda);border-radius:8px;background:#fff;min-height:48px}
-  input[type=number]{max-width:120px}
-  .campo{margin:.9rem 0}
-  .dica{font-weight:400;font-size:.92rem;color:#3d4345;display:block;margin-top:.15rem}
-  .produto{background:var(--papel);border:2px solid #d5dadb;border-radius:14px;margin:0 0 1.4rem;overflow:hidden}
-  .produto .topo{display:grid;grid-template-columns:1fr;gap:0}
-  .fotos{display:flex;gap:.4rem;overflow-x:auto;background:#fafafa;padding:.5rem;scroll-snap-type:x mandatory}
-  .fotos img{height:230px;width:auto;border-radius:8px;scroll-snap-align:start;background:#fff}
-  .produto .corpo{padding:1rem 1.2rem 1.2rem}
-  .preco{font-size:1.15rem;font-weight:800;color:var(--vermelho);margin:.2rem 0 .5rem}
-  .linha-add{display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin-top:1rem}
-  button{font:inherit;font-weight:800;border-radius:10px;cursor:pointer;min-height:52px;padding:.7rem 1.2rem;border:3px solid var(--tinta)}
-  .btn-add{background:var(--azul);color:var(--tinta)}
-  .btn-add:hover{background:#9adbe2}
-  .btn-sec{background:#fff;color:var(--tinta)}
-  .btn-zap{background:#128c4a;color:#fff;border-color:#0b5e31;font-size:1.15rem;width:100%}
-  .btn-zap:hover{background:#0f7a40}
-  .btn-remover{background:#fff;border:2px solid var(--vermelho);color:var(--vermelho);min-height:44px;padding:.35rem .8rem;font-size:.95rem}
-  .subtotal{font-weight:700}
-  #carrinho ol{padding-left:1.4rem;margin:.5rem 0}
-  #carrinho li{margin:.6rem 0;padding-bottom:.6rem;border-bottom:1px solid #e1e5e6}
-  #carrinho li .lin{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:center}
-  .total{font-size:1.6rem;font-weight:900;margin:.75rem 0 .25rem}
-  .meta{font-weight:700;color:var(--azul-escuro)}
-  .pix{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;background:#e3f6f8;border:2px solid var(--azul-escuro);border-radius:10px;padding:.9rem 1rem;margin:1rem 0}
+  input[type=text],input[type=tel],input[type=number],select{font:inherit;width:100%;max-width:440px;padding:.6rem .75rem;border:2px solid var(--borda);border-radius:8px;background:#fff;min-height:48px}
+  input[type=number]{max-width:110px}
+  .campo{margin:.85rem 0}
+  .dica{display:block;font-weight:400;font-size:.92rem;color:#3d4345;margin-top:.1rem}
+  .peca{background:var(--papel);border:2px solid #b9c1c3;border-radius:14px;padding:1rem 1.15rem;margin:0 0 1rem}
+  .peca .desc{margin:.3rem 0 .5rem;color:#2c3133}
+  .valor-peca{font-weight:800;font-size:1.1rem;margin:.8rem 0 .4rem}
+  .fotos{display:flex;gap:.4rem;overflow-x:auto;padding:.4rem 0}
+  .fotos img{height:220px;width:auto;border-radius:8px;background:#fff;border:1px solid #d5dadb}
+  button{font:inherit;font-weight:800;border-radius:10px;cursor:pointer;min-height:52px;padding:.65rem 1.15rem;border:3px solid var(--tinta)}
+  .btn-mais{background:var(--azul);width:100%}
+  .btn-sec{background:#fff}
+  .btn-remover{background:#fff;border:2px solid var(--vermelho);color:var(--vermelho);min-height:44px;font-size:.95rem;padding:.3rem .8rem}
+  .btn-enviar{background:#128c4a;color:#fff;border-color:#0b5e31;font-size:1.2rem;width:100%}
+  .btn-enviar[disabled]{opacity:.6;cursor:wait}
+  .total-box{border:3px solid var(--tinta);background:#fff}
+  .total{font-size:1.7rem;font-weight:900;margin:.2rem 0}
+  .barra{position:fixed;left:0;right:0;bottom:0;background:var(--tinta);color:#fff;padding:.7rem 1rem;font-weight:800;font-size:1.1rem;text-align:center;border-top:4px solid var(--vermelho)}
+  .pix{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;background:#e3f6f8;border:2px solid var(--azul-escuro);border-radius:10px;padding:.85rem 1rem;margin:1rem 0}
   .pix code{font-size:1.1rem;font-weight:800;word-break:break-all}
+  .erro{color:var(--vermelho);font-weight:700}
+  .ok-box{border:3px solid #128c4a;background:#effaf3}
+  .ok-box ol li{margin:.5rem 0}
   details{background:#fff;border:2px solid #d5dadb;border-radius:10px;margin:.6rem 0;padding:.3rem .9rem}
-  summary{font-weight:800;cursor:pointer;padding:.6rem 0;min-height:44px}
+  summary{font-weight:800;cursor:pointer;padding:.55rem 0;min-height:44px}
   table{border-collapse:collapse;width:100%;margin:.5rem 0 1rem;font-size:.95rem}
   caption{text-align:left;font-weight:700;padding:.3rem 0}
   th,td{border:1px solid #9aa2a4;padding:.4rem .5rem;text-align:center}
   th[scope=row]{text-align:left;background:#f1f4f4}
   thead th{background:var(--tinta);color:#fff}
-  .tabela-rolagem{overflow-x:auto}
-  .status{font-weight:700;color:var(--ok);min-height:1.5em}
-  .erro{color:var(--vermelho);font-weight:700}
+  .rolagem{overflow-x:auto}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  footer{max-width:860px;margin:2rem auto 3rem;padding:0 1rem;font-size:.9rem;color:#3d4345}
+  .armadilha{position:absolute;left:-9999px}
+  footer{max-width:760px;margin:2rem auto 1rem;padding:0 1rem;font-size:.9rem;color:#3d4345}
   [hidden]{display:none!important}
-  @media (min-width:760px){ .fotos img{height:280px} h1{font-size:2.4rem} }
-  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<a class="pular" href="#produtos">Pular para os produtos</a>
-<a class="pular" href="#resumo">Pular para o resumo do pedido</a>
-
 <header>
   <div class="wrap">
     <p class="marca">Instituto Blind Sports · Fennix</p>
@@ -95,40 +76,29 @@
   </div>
 </header>
 
-<main id="conteudo">
-  <section aria-labelledby="como">
-    <h2 id="como">Como funciona</h2>
-    <div class="caixa aviso-info" role="note" aria-labelledby="sobre-t">
-      <h3 id="sobre-t">Esta página só organiza o seu pedido</h3>
-      <p>Ela não é uma loja e não recebe pagamento. Serve para você montar o pedido sem erro e mandar tudo por escrito para a Renata no WhatsApp.</p>
-      <p><strong>Não guardamos nenhum dado seu.</strong> Nada do que você preenche vai para o Instituto, nem para nenhum sistema. Seu pedido só sai daqui quando você mesmo envia a mensagem no WhatsApp. O rascunho fica salvo apenas neste celular ou computador, até você limpar o pedido.</p>
-      <p><strong>O PIX é feito no aplicativo do seu banco</strong>, não nesta página. Depois, envie o comprovante no mesmo WhatsApp da Renata.</p>
+<main>
+  <div id="formulario">
+    <div class="caixa info">
+      <h2 style="margin-top:0;font-size:1.2rem">Como funciona</h2>
+      <ul>
+        <li>Preencha seus dados, escolha as peças e veja o total. Depois toque em <strong>Enviar pedido</strong>: ele chega direto para a Renata.</li>
+        <li>O pagamento é por PIX, no aplicativo do seu banco, para a chave <strong>blindsportsbrasil@gmail.com</strong>. Depois mande o comprovante no WhatsApp da Renata. Seu nome entra na lista depois do pagamento.</li>
+        <li>A Fennix produz quando junta 10 peças pagas. A entrega leva cerca de 30 dias depois disso.</li>
+        <li>Ninguém é obrigado a comprar: o Instituto empresta os coletes.</li>
+        <li>Tamanhos GG, XG e maiores têm 30% de acréscimo. A modelagem é bem justa: na dúvida, escolha um tamanho maior. As medidas estão no fim da página.</li>
+        <li>Seu nome e WhatsApp servem só para organizar este pedido.</li>
+      </ul>
     </div>
-    <div class="caixa">
-      <ol class="regras">
-        <li>Escolha as peças nesta página. O total aparece no fim, já com os acréscimos.</li>
-        <li>Toque em <strong>Enviar pedido para a Renata</strong>. O WhatsApp abre com o pedido escrito. Confira e envie.</li>
-        <li>No aplicativo do seu banco, faça o PIX do valor total para a chave <strong>blindsportsbrasil@gmail.com</strong>.</li>
-        <li>Mande o comprovante do PIX no mesmo WhatsApp da Renata.</li>
-        <li>Seu nome só entra na lista depois do pagamento.</li>
-        <li>O pedido vai para a Fennix quando juntar 10 peças. Depois disso, a entrega leva cerca de 30 dias.</li>
-      </ol>
-      <p class="aviso"><strong>Ninguém é obrigado a comprar.</strong> O Instituto empresta os coletes.</p>
-      <p><strong>Tamanhos acima de G</strong> (GG, XG, XG1, XG2 e XG3) têm 30% de acréscimo sobre o preço da peça.</p>
-      <p><strong>A modelagem é bem justa.</strong> Na dúvida, escolha um tamanho maior. Para ficar soltinha, dois tamanhos a mais. Todas as tabelas de medidas estão no fim da página. Se não tem certeza do tamanho, evite personalizar com nome. A Renata tem fita métrica.</p>
-    </div>
-  </section>
 
-  <section aria-labelledby="dados">
-    <h2 id="dados">1. Seus dados</h2>
+    <h2 id="dados-t">1. Seus dados</h2>
     <div class="caixa">
       <div class="campo">
         <label for="cli-nome">Nome completo</label>
-        <input id="cli-nome" type="text" autocomplete="name" required>
+        <input id="cli-nome" type="text" autocomplete="name" maxlength="80">
       </div>
       <div class="campo">
         <label for="cli-tel">Seu WhatsApp, com DDD</label>
-        <input id="cli-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="11 91234-5678">
+        <input id="cli-tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="11 91234-5678">
       </div>
       <fieldset>
         <legend>Você participa como</legend>
@@ -139,399 +109,372 @@
           <label class="opcao"><input type="radio" name="cli-papel" value="Familiar ou apoiador"> Familiar ou apoiador</label>
         </div>
       </fieldset>
+      <div class="armadilha" aria-hidden="true"><label for="site">Não preencha</label><input id="site" type="text" tabindex="-1" autocomplete="off"></div>
     </div>
-  </section>
 
-  <section aria-labelledby="produtos-t" id="produtos">
-    <h2 id="produtos-t">2. Escolha as peças</h2>
-    <p>Cada produto tem um botão <strong>Adicionar ao pedido</strong>. Dá para adicionar a mesma peça mais de uma vez, com opções diferentes.</p>
-    <div id="lista-produtos"></div>
-  </section>
+    <h2 id="pecas-t" tabindex="-1">2. Suas peças</h2>
+    <div id="pecas"></div>
+    <button type="button" class="btn-mais" id="mais">+ Adicionar outra peça</button>
 
-  <section aria-labelledby="resumo-t" id="resumo">
-    <h2 id="resumo-t">3. Resumo e pagamento</h2>
-    <div class="caixa" id="carrinho">
-      <p id="vazio">Nenhuma peça no pedido ainda.</p>
-      <ol id="itens"></ol>
+    <h2 id="total-t">3. Total e envio</h2>
+    <div class="caixa total-box">
       <p class="total">Total: <span id="total">R$ 0,00</span></p>
-      <p class="meta" id="pecas">0 peças</p>
-
-      <div class="pix">
-        <span>Para pagar no app do seu banco, chave PIX (e-mail): <code id="chave">blindsportsbrasil@gmail.com</code></span>
-        <button type="button" class="btn-sec" id="copiar">Copiar chave PIX</button>
+      <p id="qtd-pecas" style="margin:0 0 .8rem;font-weight:700">0 peças</p>
+      <p id="erro" class="erro" role="alert"></p>
+      <button type="button" class="btn-enviar" id="enviar">Enviar pedido</button>
+      <p class="dica">Ao enviar, o pedido vai para a planilha da Renata. Você não paga nada nesta página.</p>
+      <div id="plano-b" hidden>
+        <p>Se o envio não funcionar, mande o pedido pelo WhatsApp:</p>
+        <button type="button" class="btn-sec" id="zap-pedido">Enviar o pedido pelo WhatsApp da Renata</button>
       </div>
-
-      <p id="msg-erro" class="erro" role="alert"></p>
-      <button type="button" class="btn-zap" id="enviar">Revisar pedido antes de enviar</button>
-      <p class="dica">Antes de abrir o WhatsApp, a página mostra o pedido inteiro para você conferir. Esta página não recebe pagamento e não guarda seus dados.</p>
-
-      <section id="conferir" class="conferir" aria-labelledby="conferir-t" hidden>
-        <h3 id="conferir-t" tabindex="-1">Confira seu pedido</h3>
-        <p>Esta é exatamente a mensagem que vai para a Renata. Confira nome, peças, tamanhos e o valor total.</p>
-        <div id="previa" class="previa"></div>
-        <p><strong>A mensagem enviada fica guardada no seu WhatsApp.</strong> Ela é o registro do seu pedido: guarde a conversa. Depois de enviar, faça o PIX no aplicativo do seu banco e mande o comprovante nessa mesma conversa.</p>
-        <div class="botoes-conf">
-          <button type="button" class="btn-zap" id="confirmar">Está certo: abrir o WhatsApp da Renata</button>
-          <button type="button" class="btn-sec" id="corrigir">Voltar e corrigir</button>
-        </div>
-      </section>
-      <p><button type="button" class="btn-sec" id="limpar">Limpar pedido</button></p>
     </div>
+  </div>
+
+  <section id="confirmado" class="caixa ok-box" hidden aria-labelledby="conf-t">
+    <h2 id="conf-t" tabindex="-1" style="margin-top:0">Pedido recebido</h2>
+    <p>Anote o número do seu pedido: <strong id="conf-num"></strong></p>
+    <ul id="conf-itens"></ul>
+    <p class="total">Total: <span id="conf-total"></span></p>
+    <h3>Agora, para garantir suas peças</h3>
+    <ol>
+      <li>No aplicativo do seu banco, faça um PIX de <strong id="conf-total2"></strong> para a chave abaixo.</li>
+      <li>Mande o comprovante para a Renata no WhatsApp, pelo botão abaixo.</li>
+      <li>Seu nome entra na lista depois que a Renata confirmar o pagamento.</li>
+    </ol>
+    <div class="pix">
+      <span>Chave PIX (e-mail): <code id="chave">blindsportsbrasil@gmail.com</code></span>
+      <button type="button" class="btn-sec" id="copiar">Copiar chave PIX</button>
+    </div>
+    <p><button type="button" class="btn-enviar" id="zap-comprovante">Enviar comprovante no WhatsApp da Renata</button></p>
+    <p><button type="button" class="btn-sec" id="novo">Fazer outro pedido</button></p>
   </section>
 
-  <section aria-labelledby="medidas-t" id="medidas">
-    <h2 id="medidas-t">Tabelas de medidas</h2>
-    <p>Medidas em centímetros, com o tecido relaxado (sem esticar). A lycra cede cerca de 20% na cintura e 10% na abertura da perna. Podem ocorrer pequenas variações.</p>
-    <div id="tabelas"></div>
-  </section>
+  <h2 id="medidas-t">Tabelas de medidas</h2>
+  <p>Medidas em centímetros, com o tecido relaxado. A lycra cede cerca de 20% na cintura e 10% na abertura da perna. Se não tem certeza do tamanho, evite personalizar com nome. A Renata tem fita métrica.</p>
+  <div id="tabelas"></div>
 </main>
 
+<div class="barra" aria-hidden="true" id="barra">Total: R$ 0,00 · 0 peças</div>
 <div id="anuncio" class="sr" aria-live="polite" aria-atomic="true"></div>
 
 <footer>
-  <p>Esta página não guarda dados e não recebe pagamentos: é só um organizador de pedidos. Instituto Blind Sports. Pedidos somente pelo WhatsApp da Renata. Uniformes produzidos pela Fennix.</p>
+  <p>Instituto Blind Sports. Uniformes produzidos pela Fennix. Dúvidas: WhatsApp da Renata, (11) 97647-8110.</p>
 </footer>
 
 <script>
 (function(){
   "use strict";
+  // Endereço do app da web (Apps Script da planilha de controle).
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyIwxUWwfqG-c-LUIlrlGQ1QtgoN7K3QHemwIJQC85pnH73ZwtjUbKIvAKEj3PpRtWMtw/exec";
   var ZAP = "5511976478110";
-  var GRANDES = ["GG","XG","XG1","XG2","XG3"];
-  var MASC = ["PP","P","M","G","GG","XG"];
-  var FEM = ["PP","P","M","G","GG","XG","XG1","XG2","XG3"];
-  var BERM = ["P (38)","M (40)","G (42)","GG (44)","XG (46)"];
-  var MACAQ = ["PP","P","M","G","GG","XG","XG1"];
 
-  var VERSAO = {key:"versao",tipo:"radio",legenda:"O que vem escrito na peça",opcoes:[
-    {v:"CEGO",t:"CEGO (atleta)"},{v:"GUIA",t:"GUIA"}]};
-  var MODELO = {key:"modelo",tipo:"radio",legenda:"Modelagem",opcoes:[{v:"Masculina",t:"Masculina"},{v:"Feminina",t:"Feminina"}]};
+  // Mesmos preços do Codigo.gs. Mudou aqui, mude lá.
+  var MASC=["PP","P","M","G","GG","XG"], FEM=["PP","P","M","G","GG","XG","XG1","XG2","XG3"];
+  var BERM=["P (38)","M (40)","G (42)","GG (44)","XG (46)"], MACAQ=["PP","P","M","G","GG","XG","XG1"];
+  var GRANDES=["GG","XG","XG1","XG2","XG3"];
+  var EXTRAS={"bolsos nas coxas":10,"gel":20}, PRECO_NOME=10;
+  var ROTULO={modelo:"Modelagem",versao:"O que vem escrito na peça",numero:"Numeração",manga:"Manga",capuz:"Capuz"};
+  var SEM_PADRAO={versao:true}; // obriga a pessoa a escolher CEGO ou GUIA
 
-  var PRODUTOS = [
-    {id:"camisa",nome:"Camisa de ciclismo",
-     desc:"Feminina ou masculina. Três bolsos atrás, fitas refletivas, tecido com proteção UV50+, toque gelado e furadinho. Modelagem bem justa.",
-     preco:"Manga curta R$ 111 · manga longa R$ 126 · nome nas costas + R$ 10",
-     fotos:[["camisa-cego-frente","Frente da camisa versão CEGO: mangas azul-claro, peito preto com BLIND SPORTS em branco e duas silhuetas, um patinador em vermelho e um skatista em azul, cada um com bengala, cruzadas no centro. Embaixo, CEGO em branco e a frase O impossível é só uma questão de visão, sobre degradê do preto ao vermelho."],
-            ["camisa-cego-costas","Costas da camisa versão CEGO: fundo vermelho com desenho de bicicleta tandem, de dois lugares, e o texto CICLISTA CEGO NOME. Três bolsos com faixas refletivas."],
-            ["camisa-guia-frente","Frente da camisa versão GUIA: mesmo desenho da versão CEGO, com a palavra GUIA no lugar de CEGO e GUIA também nas mangas."],
-            ["camisa-guia-costas","Costas da camisa versão GUIA: fundo vermelho, bicicleta tandem e o texto GUIA NOME."],
-            ["guia-lateral","Camisa manga curta GUIA vista de lado, com a marca Fennix na lateral."],
-            ["guia-manga-longa","Camisa manga longa GUIA vista de lado."]],
-     campos:[MODELO,
-       {key:"manga",tipo:"radio",legenda:"Manga",opcoes:[{v:"curta",t:"Manga curta · R$ 111",preco:111},{v:"longa",t:"Manga longa · R$ 126",preco:126}]},
-       VERSAO,
-       {key:"tamanho",tipo:"tamanho",depende:function(s){return s.modelo==="Feminina"?FEM:MASC;}},
-       {key:"nome",tipo:"nome",preco:10}],
-     titulo:function(s){return "Camisa "+(s.modelo||"").toLowerCase()+" manga "+s.manga;}},
+  var CATALOGO = {
+    camisa:{nome:"Camisa de ciclismo",resumo:"manga curta R$ 111 · longa R$ 126",v:{key:"manga",op:{"curta":111,"longa":126}},e:{modelo:["Masculina","Feminina"],versao:["CEGO","GUIA"]},t:"modelo",x:[],n:true,
+      desc:"Três bolsos atrás, fitas refletivas, proteção UV50+. Modelagem bem justa.",
+      fotos:[["camisa-cego-frente","Frente da camisa versão CEGO: mangas azul-claro, peito preto com BLIND SPORTS e as silhuetas de um patinador e um skatista com bengala; embaixo, CEGO e a frase O impossível é só uma questão de visão."],["camisa-cego-costas","Costas da camisa CEGO: fundo vermelho com bicicleta tandem e o texto CICLISTA CEGO NOME."],["camisa-guia-frente","Frente da camisa versão GUIA: mesmo desenho, com GUIA no lugar de CEGO."],["camisa-guia-costas","Costas da camisa GUIA: fundo vermelho, bicicleta tandem e GUIA NOME."]]},
+    cortavento:{nome:"Corta-vento",resumo:"sem capuz R$ 116 · com capuz R$ 138",v:{key:"capuz",op:{"sem capuz":116,"com capuz":138}},e:{versao:["CEGO","GUIA"]},t:MASC,x:[],n:false,
+      desc:"Unissex, tamanho masculino, corte normal. Tactel com refletivo e quatro bolsos.",
+      fotos:[["cortavento-frente","Frente do corta-vento CEGO: zíper inteiro, mangas azul-claro, BLIND SPORTS e as silhuetas no peito, fundo vermelho embaixo."],["cortavento-costas","Costas do corta-vento: vermelho com bicicleta tandem, faixa refletiva e CICLISTA CEGO NOME."]]},
+    macaquinho:{nome:"Macaquinho",resumo:"manga curta R$ 180 · longa R$ 200",v:{key:"manga",op:{"curta":180,"longa":200}},e:{versao:["CEGO","GUIA"]},t:MACAQ,x:["bolsos nas coxas","gel"],n:true,
+      desc:"Um bolso nas costas. Tabela de medidas feminina.",
+      fotos:[["macaquinho","Macaquinho em quatro vistas: parte de cima igual à camisa CEGO, costas vermelhas com bicicleta tandem, bermuda preta com BLIND SPORTS na barra."]]},
+    bermuda:{nome:"Bermuda",resumo:"R$ 90",base:90,e:{modelo:["Masculina","Feminina"]},t:BERM,x:["bolsos nas coxas","gel"],n:false,
+      desc:"Lycra com forro de espuma, BLIND SPORTS na barra.",
+      fotos:[["bermuda","Bermuda preta com BLIND SPORTS em branco na barra e as silhuetas na coxa."]]},
+    calca:{nome:"Calça",resumo:"R$ 127",base:127,e:{modelo:["Masculina","Feminina"]},t:BERM,x:["gel"],n:false,
+      desc:"Lycra com forro de espuma, sem bolso. Use a tabela da bermuda.",
+      fotos:[["calca","Calça preta com BLIND SPORTS em letras brancas descendo pela perna."]]},
+    moletom:{nome:"Blusa de moletom",resumo:"R$ 115",base:115,e:{versao:["CEGO","GUIA"]},t:MASC,x:[],n:false,
+      desc:"Com gorro e zíper nos bolsos, tecido flanelado. Use a tabela da camisa masculina.",fotos:[]},
+    meias:{nome:"Meias",resumo:"R$ 25",base:25,e:{numero:["35 a 39","40 a 44"]},t:null,x:[],n:false,
+      desc:"Azul-claro com BLIND SPORTS e bicicletas tandem.",
+      fotos:[["meias","Meias azul-claro estampadas com BLIND SPORTS e bicicletas tandem, calcanhar e ponta pretos."]]},
+    bandana:{nome:"Bandana",resumo:"R$ 25",base:25,e:{},t:null,x:[],n:false,desc:"",fotos:[]},
+    sacochila:{nome:"Sacochila de CEGO",resumo:"R$ 25",base:25,e:{},t:null,x:[],n:false,desc:"Tactel, 36 cm de largura por 38 cm de altura.",fotos:[]}
+  };
 
-    {id:"cortavento",nome:"Corta-vento",
-     desc:"Unissex, em tamanho masculino, corte normal. Tactel com refletivo, dois bolsos nas costas e dois na frente.",
-     preco:"Sem capuz R$ 116 · com capuz R$ 138",
-     fotos:[["cortavento-frente","Frente do corta-vento versão CEGO: zíper inteiro, mangas e gola azul-claro, peito preto com BLIND SPORTS e as silhuetas do patinador e do skatista, CEGO em branco e a frase O impossível é só uma questão de visão sobre fundo vermelho."],
-            ["cortavento-costas","Costas do corta-vento: fundo vermelho com bicicleta tandem, faixa refletiva horizontal e o texto CICLISTA CEGO NOME."]],
-     campos:[
-       {key:"capuz",tipo:"radio",legenda:"Capuz",opcoes:[{v:"sem capuz",t:"Sem capuz · R$ 116",preco:116},{v:"com capuz",t:"Com capuz · R$ 138",preco:138}]},
-       VERSAO,
-       {key:"tamanho",tipo:"tamanho",depende:function(){return MASC;},tabela:"Use a tabela da camisa masculina."}],
-     titulo:function(s){return "Corta-vento "+s.capuz;}},
-
-    {id:"macaquinho",nome:"Macaquinho",
-     desc:"Um bolso nas costas, na parte de cima. Tabela de medidas feminina.",
-     preco:"Manga curta R$ 180 · manga longa R$ 200 · bolsos nas coxas + R$ 10 · gel + R$ 20 · nome + R$ 10",
-     fotos:[["macaquinho","Macaquinho feminino em quatro vistas: parte de cima no mesmo desenho da camisa CEGO, com BLIND SPORTS, as silhuetas e CEGO na frente; costas vermelhas com bicicleta tandem e CICLISTA CEGO NOME; bermuda preta com BLIND SPORTS na barra."]],
-     campos:[
-       {key:"manga",tipo:"radio",legenda:"Manga",opcoes:[{v:"curta",t:"Manga curta · R$ 180",preco:180},{v:"longa",t:"Manga longa · R$ 200",preco:200}]},
-       VERSAO,
-       {key:"tamanho",tipo:"tamanho",depende:function(){return MACAQ;}},
-       {key:"extras",tipo:"extras",opcoes:[{v:"bolsos nas coxas",t:"Bolsos nas coxas · + R$ 10",preco:10},{v:"gel",t:"Gel no forro · + R$ 20",preco:20,aviso:true}]},
-       {key:"nome",tipo:"nome",preco:10}],
-     titulo:function(s){return "Macaquinho manga "+s.manga;}},
-
-    {id:"bermuda",nome:"Bermuda",
-     desc:"Lycra de ginástica com forro de espuma. BLIND SPORTS na barra e as silhuetas na coxa.",
-     preco:"R$ 90 · bolsos nas coxas + R$ 10 · gel + R$ 20",
-     fotos:[["bermuda","Bermuda preta de ciclismo em três vistas, com BLIND SPORTS em branco na barra das pernas e as silhuetas vermelha e azul na lateral da coxa."]],
-     base:90,
-     campos:[MODELO,
-       {key:"tamanho",tipo:"tamanho",depende:function(){return BERM;}},
-       {key:"extras",tipo:"extras",opcoes:[{v:"bolsos nas coxas",t:"Bolsos nas coxas · + R$ 10",preco:10},{v:"gel",t:"Gel no forro · + R$ 20",preco:20,aviso:true}]}],
-     titulo:function(s){return "Bermuda "+(s.modelo||"").toLowerCase();}},
-
-    {id:"calca",nome:"Calça",
-     desc:"Lycra de ginástica com forro de espuma, sem bolso. BLIND SPORTS escrito na vertical da perna.",
-     preco:"R$ 127 · gel + R$ 20",
-     fotos:[["calca","Calça preta de ciclismo em duas vistas, com BLIND SPORTS em letras brancas descendo pela perna e as silhuetas no alto da coxa."]],
-     base:127,
-     campos:[MODELO,
-       {key:"tamanho",tipo:"tamanho",depende:function(){return BERM;},tabela:"Use a tabela da bermuda."},
-       {key:"extras",tipo:"extras",opcoes:[{v:"gel",t:"Gel no forro · + R$ 20",preco:20,aviso:true}]}],
-     titulo:function(s){return "Calça "+(s.modelo||"").toLowerCase();}},
-
-    {id:"moletom",nome:"Blusa de moletom",
-     desc:"Com gorro e zíper nos bolsos da frente, tecido flanelado. Mesma arte do corta-vento, sem refletivo, com patrocínio Fennix na lateral.",
-     preco:"R$ 115",
-     fotos:[],
-     base:115,
-     campos:[VERSAO,
-       {key:"tamanho",tipo:"tamanho",depende:function(){return MASC;},tabela:"Use a tabela da camisa masculina."}],
-     titulo:function(){return "Blusa de moletom";}},
-
-    {id:"meias",nome:"Meias",
-     desc:"Azul-claro com BLIND SPORTS e bicicletas tandem estampadas, calcanhar e ponta pretos.",
-     preco:"R$ 25",
-     fotos:[["meias","Meias azul-claro em quatro vistas, estampadas com BLIND SPORTS e bicicletas tandem em preto, com calcanhar e ponta pretos."]],
-     base:25,
-     campos:[{key:"numero",tipo:"radio",legenda:"Numeração",opcoes:[{v:"35 a 39",t:"35 a 39"},{v:"40 a 44",t:"40 a 44"}]}],
-     titulo:function(s){return "Meias "+s.numero;}},
-
-    {id:"bandana",nome:"Bandana",desc:"",preco:"R$ 25",fotos:[],base:25,campos:[],titulo:function(){return "Bandana";}},
-
-    {id:"sacochila",nome:"Sacochila de CEGO",
-     desc:"Tactel sublimado, o mesmo tecido do corta-vento. 36 cm de largura por 38 cm de altura.",
-     preco:"R$ 25",fotos:[],base:25,campos:[],titulo:function(){return "Sacochila de CEGO";}}
-  ];
-
-  var TABELAS = [
-    {t:"Camisa masculina (vale também para corta-vento e moletom)",col:["PP","P","M","G","GG","XG"],lin:[
-      ["Altura da frente","62","64","66","68","70","76"],["Busto","92","100","108","116","120","124"],
-      ["Cintura","68-80","76-88","84-96","90-104","101-118","103-121"],["Quadril","57-96","60-100","72-104","75-108","75-120","80-124"],
-      ["Altura da manga","33","35","37","39","39","41"],["Circunferência da manga","27","29","31","33","34","35"],["Altura das costas","62","66","70","72","78","82"]]},
-    {t:"Camisa feminina",col:["PP","P","M","G","GG","XG"],lin:[
-      ["Altura da frente","52","56","60","64","66","68"],["Busto","76","84","92","100","108","116"],
-      ["Cintura","52-58","61-70","70-82","77-89","84-96","91-103"],["Quadril","44-72","50-80","56-88","62-96","68-100","74-106"],
-      ["Altura da manga","32","34","36","38","40","42"],["Circunferência da manga","24","28","32","36","40","44"],["Altura das costas","56","60","64","68","72","76"]]},
-    {t:"Camisa feminina, tamanho especial",col:["XG1","XG2","XG3"],lin:[
-      ["Altura da frente","70","72","74"],["Busto","124","132","140"],["Cintura","98-110","105-117","112-124"],
-      ["Quadril","80-86","86-92","92-98"],["Altura da manga","44","46","48"],["Circunferência da manga","48","52","56"],["Altura das costas","80","84","88"]]},
-    {t:"Macaquinho feminino",col:["PP","P","M","G","GG","XG","XG1"],lin:[
-      ["Busto","73-79","80-86","87-92","93-98","99-106","107-114","115-122"],["Cintura","54-60","61-66","67-72","73-78","79-86","87-92","95-98"],
-      ["Quadril","83-89","90-96","97-102","103-108","109-116","117-124","125-132"],["Coxa","38-43","44-49","50-56","57-62","63-68","69-76","75-84"]]},
-    {t:"Bermuda masculina (vale também para a calça)",col:["P (38)","M (40)","G (42)","GG (44)","XG (46)"],lin:[
-      ["Cintura","74","80","86","92","98"],["Quadril","83","90","97","104","111"],["Comprimento lateral","38","40","42","44","46"],
-      ["Entre pernas","19","22","25","28","31"],["Coxa","53","55","57","59","61"]]},
-    {t:"Bermuda feminina (vale também para a calça)",col:["P (38)","M (40)","G (42)","GG (44)","XG (46)"],lin:[
-      ["Cintura","68","74","80","86","92"],["Quadril","76","83","90","97","104"],["Comprimento lateral","36","38","40","42","44"],
-      ["Entre pernas","16","19","22","25","28"],["Coxa","51","53","55","57","59"]]}
-  ];
-
-  var FOTOS_TABELA = {"Camisa masculina (vale também para corta-vento e moletom)":"medidas-camisa-masc","Camisa feminina":"medidas-camisa-fem","Camisa feminina, tamanho especial":"medidas-camisa-fem-especial","Macaquinho feminino":"medidas-macaquinho","Bermuda masculina (vale também para a calça)":"medidas-bermuda-masc","Bermuda feminina (vale também para a calça)":"medidas-bermuda-fem"};
-
-  var $ = function(id){return document.getElementById(id);};
-  function el(tag, attrs, txt){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k]);}if(txt!=null)e.textContent=txt;return e;}
+  var $=function(id){return document.getElementById(id);};
+  function el(tag,attrs,txt){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k]);}if(txt!=null)e.textContent=txt;return e;}
   function brl(v){return "R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");}
-  function anunciar(t){var a=$("anuncio");a.textContent="";setTimeout(function(){a.textContent=t;},60);}
-  function grande(tam){var base=String(tam).split(" ")[0];return GRANDES.indexOf(base)>=0;}
+  function grande(t){return GRANDES.indexOf(String(t).split(" ")[0])>=0;}
+  var timerAnuncio;
+  function anunciar(t,espera){clearTimeout(timerAnuncio);timerAnuncio=setTimeout(function(){var a=$("anuncio");a.textContent="";setTimeout(function(){a.textContent=t;},50);},espera||0);}
+  var seq=0;
 
-  var carrinho = [];
-  try{ carrinho = JSON.parse(localStorage.getItem("bs-carrinho")||"[]"); }catch(e){ carrinho=[]; }
+  /* Calcula uma peça. Igual ao calcula_ do Codigo.gs. */
+  function calcula(it){
+    var p=CATALOGO[it.p]; if(!p) return {erro:"Escolha qual é a peça.",campo:"peca"};
+    var o=it.o, partes=[], preco, titulo=p.nome;
+    if(p.v){ preco=p.v.op[o[p.v.key]]; if(!preco) return {erro:"Escolha "+ROTULO[p.v.key].toLowerCase()+".",campo:p.v.key}; titulo+=(p.v.key==="manga"?" manga ":" ")+o[p.v.key]; }
+    else preco=p.base;
+    for(var k in p.e){ if(p.e[k].indexOf(o[k])<0) return {erro:"Escolha: "+ROTULO[k].toLowerCase()+".",campo:k};
+      partes.push(k==="versao"?"escrito "+o[k]:(k==="numero"?"numeração "+o[k]:o[k].toLowerCase())); }
+    if(p.t){ var lista=p.t==="modelo"?(o.modelo==="Feminina"?FEM:MASC):p.t;
+      if(lista.indexOf(it.tam)<0) return {erro:"Escolha o tamanho.",campo:"tam"};
+      if(grande(it.tam)) preco=preco*1.3; partes.push("tamanho "+it.tam+(grande(it.tam)?" (+30%)":"")); }
+    it.x.forEach(function(x){ preco+=EXTRAS[x]; partes.push("com "+x); });
+    if(it.nome){ preco+=PRECO_NOME; partes.push('nome "'+it.nome+'"'); }
+    if(it.querNome && !it.nome) return {erro:"Escreva o nome que vai impresso, ou desmarque a opção.",campo:"nome"};
+    var q=it.q; if(!(q>=1&&q<=20)) return {erro:"Quantidade entre 1 e 20.",campo:"q"};
+    preco=Math.round(preco*100)/100;
+    return {texto:titulo+(partes.length?" · "+partes.join(", "):""),qtd:q,subtotal:Math.round(preco*q*100)/100};
+  }
 
-  /* ---------- produtos ---------- */
-  function montarProduto(p){
-    var sec = el("article",{class:"produto","aria-labelledby":"t-"+p.id});
-    if(p.fotos.length){
-      var f = el("div",{class:"fotos",role:"group","aria-label":"Fotos: "+p.nome});
-      p.fotos.forEach(function(ft){ f.appendChild(el("img",{src:"img/"+ft[0]+".jpg",alt:ft[1],loading:"lazy"})); });
-      sec.appendChild(f);
+  /* ---------- bloco de uma peça ---------- */
+  function novaPeca(foco){
+    var id="p"+(++seq);
+    var box=el("section",{class:"peca","aria-labelledby":id+"-t"});
+    var h=el("h3",{id:id+"-t",tabindex:"-1"},"Peça");
+    box.appendChild(h);
+    var c=el("div",{class:"campo"});
+    c.appendChild(el("label",{for:id+"-sel"},"Qual peça?"));
+    var sel=el("select",{id:id+"-sel"});
+    sel.appendChild(el("option",{value:""},"Escolha a peça"));
+    Object.keys(CATALOGO).forEach(function(k){sel.appendChild(el("option",{value:k},CATALOGO[k].nome+" — "+CATALOGO[k].resumo));});
+    c.appendChild(sel); box.appendChild(c);
+    var opcoes=el("div"); box.appendChild(opcoes);
+    var valor=el("p",{class:"valor-peca"}); box.appendChild(valor);
+    var rm=el("button",{type:"button",class:"btn-remover"},"Remover esta peça");
+    box.appendChild(rm);
+
+    box._ler=function(){
+      var it={p:sel.value,o:{},tam:"",x:[],nome:"",querNome:false,q:1};
+      opcoes.querySelectorAll("input[type=radio]:checked").forEach(function(r){it.o[r.getAttribute("data-k")]=r.value;});
+      var t=opcoes.querySelector("select"); if(t) it.tam=t.value;
+      opcoes.querySelectorAll("input[data-extra]:checked").forEach(function(x){it.x.push(x.value);});
+      var qn=opcoes.querySelector("input[data-quer-nome]"); var tn=opcoes.querySelector("input[data-nome]");
+      if(qn&&qn.checked){it.querNome=true;it.nome=tn.value.trim().toUpperCase().slice(0,12);}
+      var q=opcoes.querySelector("input[type=number]"); if(q) it.q=parseInt(q.value,10);
+      return it;
+    };
+    box._campo=function(nome){
+      if(nome==="peca") return sel;
+      if(nome==="tam") return opcoes.querySelector("select");
+      if(nome==="nome") return opcoes.querySelector("input[data-nome]");
+      if(nome==="q") return opcoes.querySelector("input[type=number]");
+      return opcoes.querySelector('input[data-k="'+nome+'"]');
+    };
+    box._atualizar=function(){
+      var it=box._ler();
+      h.textContent=it.p?CATALOGO[it.p].nome:"Peça";
+      if(!it.p){valor.textContent="";return;}
+      var r=calcula(it);
+      valor.textContent=r.erro?"Valor desta peça: falta escolher. "+r.erro:"Valor desta peça: "+brl(r.subtotal);
+    };
+
+    function grupo(key,lista,precos){
+      var fs=el("fieldset"); fs.appendChild(el("legend",null,ROTULO[key]));
+      var op=el("div",{class:"opcoes"});
+      lista.forEach(function(v,i){
+        var lb=el("label",{class:"opcao"});
+        var inp=el("input",{type:"radio",name:id+"-"+key,value:v,"data-k":key});
+        if(i===0&&!SEM_PADRAO[key]) inp.checked=true;
+        lb.appendChild(inp); lb.appendChild(document.createTextNode(" "+(key==="versao"?(v==="CEGO"?"CEGO (atleta)":"GUIA"):v)+(precos?" · R$ "+precos[v]:"")));
+        op.appendChild(lb);
+      });
+      fs.appendChild(op); return fs;
     }
-    var c = el("div",{class:"corpo"});
-    c.appendChild(el("h3",{id:"t-"+p.id},p.nome));
-    c.appendChild(el("p",{class:"preco"},p.preco));
-    if(p.desc) c.appendChild(el("p",null,p.desc));
-    var form = el("form",{"aria-labelledby":"t-"+p.id,novalidate:""});
-    var estado = {};
-    var selTam = null, blocoTam = null;
 
-    p.campos.forEach(function(cp){
-      if(cp.tipo==="radio"){
-        var fs = el("fieldset"); fs.appendChild(el("legend",null,cp.legenda));
-        var op = el("div",{class:"opcoes"});
-        cp.opcoes.forEach(function(o,i){
-          var lb = el("label",{class:"opcao"});
-          var inp = el("input",{type:"radio",name:p.id+"-"+cp.key,value:o.v});
-          if(i===0){inp.checked=true;estado[cp.key]=o.v;}
-          inp.addEventListener("change",function(){estado[cp.key]=o.v; if(cp.key==="modelo" && form._atualizarTam) form._atualizarTam();});
-          lb.appendChild(inp); lb.appendChild(document.createTextNode(" "+o.t)); op.appendChild(lb);
-        });
-        fs.appendChild(op); form.appendChild(fs);
+    function montar(){
+      opcoes.innerHTML="";
+      var p=CATALOGO[sel.value]; if(!p){box._atualizar();atualizarTotal();return;}
+      if(p.desc) opcoes.appendChild(el("p",{class:"desc"},p.desc));
+      if(p.fotos.length){
+        var d=el("details"); d.appendChild(el("summary",null,"Ver fotos: "+p.nome));
+        var f=el("div",{class:"fotos"});
+        p.fotos.forEach(function(ft){f.appendChild(el("img",{src:"img/"+ft[0]+".jpg",alt:ft[1],loading:"lazy"}));});
+        d.appendChild(f); opcoes.appendChild(d);
       }
-      if(cp.tipo==="tamanho"){
-        blocoTam = el("div",{class:"campo"});
-        var lid = p.id+"-tam";
-        var lb = el("label",{for:lid},"Tamanho");
-        lb.appendChild(el("span",{class:"dica"},"GG, XG e maiores têm 30% de acréscimo. "+(cp.tabela||"Veja a tabela de medidas no fim da página.")));
-        selTam = el("select",{id:lid});
-        blocoTam.appendChild(lb); blocoTam.appendChild(selTam); form.appendChild(blocoTam);
-        var atualizarTam = function(){
-          var atual = selTam.value; selTam.innerHTML="";
-          selTam.appendChild(el("option",{value:""},"Escolha o tamanho"));
-          cp.depende(estado).forEach(function(t){ var o=el("option",{value:t},t+(grande(t)?" (+30%)":"")); selTam.appendChild(o); });
-          if(atual && cp.depende(estado).indexOf(atual)>=0) selTam.value=atual;
+      if(p.v) opcoes.appendChild(grupo(p.v.key,Object.keys(p.v.op),p.v.op));
+      Object.keys(p.e).forEach(function(k){opcoes.appendChild(grupo(k,p.e[k]));});
+      if(p.t){
+        var ct=el("div",{class:"campo"});
+        var lb=el("label",{for:id+"-tam"},"Tamanho");
+        lb.appendChild(el("span",{class:"dica"},"GG, XG e maiores têm 30% de acréscimo. Medidas no fim da página."));
+        var st=el("select",{id:id+"-tam"});
+        ct.appendChild(lb); ct.appendChild(st); opcoes.appendChild(ct);
+        var preencher=function(){
+          var atual=st.value, o=box._ler().o;
+          var lista=p.t==="modelo"?(o.modelo==="Feminina"?FEM:MASC):p.t;
+          st.innerHTML=""; st.appendChild(el("option",{value:""},"Escolha o tamanho"));
+          lista.forEach(function(t){st.appendChild(el("option",{value:t},t+(grande(t)?" (+30%)":"")));});
+          if(lista.indexOf(atual)>=0) st.value=atual;
         };
-        form._atualizarTam = atualizarTam;
+        preencher();
+        if(p.t==="modelo") opcoes.addEventListener("change",function(ev){if(ev.target.getAttribute("data-k")==="modelo") preencher();});
       }
-      if(cp.tipo==="extras"){
-        var fs2 = el("fieldset"); fs2.appendChild(el("legend",null,"Adicionais (opcional)"));
-        var op2 = el("div",{class:"opcoes"});
-        cp.opcoes.forEach(function(o){
-          var lb = el("label",{class:"opcao"});
-          var inp = el("input",{type:"checkbox",name:p.id+"-extra",value:o.v,"data-preco":o.preco});
-          lb.appendChild(inp); lb.appendChild(document.createTextNode(" "+o.t)); op2.appendChild(lb);
-        });
-        fs2.appendChild(op2);
-        if(cp.opcoes.some(function(o){return o.aviso;})) fs2.appendChild(el("p",{class:"dica"},"Atenção: o gel extra é bem alto e muitos não gostaram."));
-        form.appendChild(fs2);
+      if(p.x.length){
+        var fx=el("fieldset"); fx.appendChild(el("legend",null,"Adicionais (opcional)"));
+        var ox=el("div",{class:"opcoes"});
+        p.x.forEach(function(x){var lb=el("label",{class:"opcao"});lb.appendChild(el("input",{type:"checkbox",value:x,"data-extra":""}));
+          lb.appendChild(document.createTextNode(" "+(x==="gel"?"Gel no forro":"Bolsos nas coxas")+" · + R$ "+EXTRAS[x]));ox.appendChild(lb);});
+        fx.appendChild(ox);
+        if(p.x.indexOf("gel")>=0) fx.appendChild(el("p",{class:"dica"},"Atenção: o gel extra é bem alto e muitos não gostaram."));
+        opcoes.appendChild(fx);
       }
-      if(cp.tipo==="nome"){
-        var fs3 = el("fieldset"); fs3.appendChild(el("legend",null,"Nome nas costas (opcional, + R$ "+cp.preco+")"));
-        var lb3 = el("label",{class:"opcao"});
-        var chk = el("input",{type:"checkbox",name:p.id+"-quer-nome"});
-        lb3.appendChild(chk); lb3.appendChild(document.createTextNode(" Quero meu nome na peça"));
-        var op3 = el("div",{class:"opcoes"}); op3.appendChild(lb3); fs3.appendChild(op3);
-        var cn = el("div",{class:"campo",hidden:""});
-        var nid = p.id+"-nome";
-        var lbn = el("label",{for:nid},"Nome que vai impresso");
-        lbn.appendChild(el("span",{class:"dica"},"Do jeito que deve sair, até 12 letras. Se não tem certeza do tamanho, evite o nome."));
-        var inpn = el("input",{type:"text",id:nid,maxlength:"12",autocomplete:"off"});
-        cn.appendChild(lbn); cn.appendChild(inpn); fs3.appendChild(cn);
-        chk.addEventListener("change",function(){cn.hidden=!chk.checked; if(chk.checked) inpn.focus();});
-        form.appendChild(fs3);
-        form._nome = {chk:chk, inp:inpn, preco:cp.preco};
+      if(p.n){
+        var fn=el("fieldset"); fn.appendChild(el("legend",null,"Nome nas costas (opcional, + R$ "+PRECO_NOME+")"));
+        var lq=el("label",{class:"opcao"}); var chk=el("input",{type:"checkbox","data-quer-nome":""});
+        lq.appendChild(chk); lq.appendChild(document.createTextNode(" Quero nome na peça"));
+        var on=el("div",{class:"opcoes"}); on.appendChild(lq); fn.appendChild(on);
+        var cn=el("div",{class:"campo",hidden:""});
+        var ln=el("label",{for:id+"-nome"},"Nome que vai impresso");
+        ln.appendChild(el("span",{class:"dica"},"Até 12 letras, do jeito que deve sair."));
+        var tn=el("input",{type:"text",id:id+"-nome",maxlength:"12",autocomplete:"off","data-nome":""});
+        cn.appendChild(ln); cn.appendChild(tn); fn.appendChild(cn);
+        chk.addEventListener("change",function(){cn.hidden=!chk.checked;if(chk.checked)tn.focus();});
+        opcoes.appendChild(fn);
       }
-    });
-    if(form._atualizarTam) form._atualizarTam();
+      var cq=el("div",{class:"campo"});
+      cq.appendChild(el("label",{for:id+"-q"},"Quantidade"));
+      cq.appendChild(el("input",{type:"number",id:id+"-q",min:"1",max:"20",value:"1",inputmode:"numeric"}));
+      opcoes.appendChild(cq);
+      box._atualizar(); atualizarTotal(true);
+    }
 
-    var linha = el("div",{class:"linha-add"});
-    var qid = p.id+"-qtd";
-    var bq = el("div"); bq.appendChild(el("label",{for:qid},"Quantidade"));
-    var q = el("input",{type:"number",id:qid,min:"1",max:"20",value:"1",inputmode:"numeric"});
-    bq.appendChild(q); linha.appendChild(bq);
-    var btn = el("button",{type:"submit",class:"btn-add"},"Adicionar ao pedido: "+p.nome);
-    linha.appendChild(btn);
-    form.appendChild(linha);
-    var st = el("p",{class:"status",role:"status"}); form.appendChild(st);
-
-    form.addEventListener("submit",function(ev){
-      ev.preventDefault(); st.className="status"; st.textContent="";
-      var preco = 0, partes = [];
-      p.campos.forEach(function(cp){
-        if(cp.tipo==="radio"){
-          var o = cp.opcoes.filter(function(x){return x.v===estado[cp.key];})[0];
-          if(o && o.preco) preco += o.preco;
-          if(cp.key==="versao") partes.push("escrito "+estado[cp.key]);
-        }
-      });
-      if(p.base) preco += p.base;
-      var tam = "";
-      if(selTam){
-        tam = selTam.value;
-        if(!tam){ st.className="status erro"; st.textContent="Escolha o tamanho antes de adicionar."; selTam.focus(); return; }
-        if(grande(tam)){ preco = preco*1.3; }
-        partes.push("tamanho "+tam+(grande(tam)?" (+30%)":""));
-      }
-      form.querySelectorAll('input[name="'+p.id+'-extra"]:checked').forEach(function(x){ preco += Number(x.getAttribute("data-preco")); partes.push("com "+x.value); });
-      var nomeImp = "";
-      if(form._nome && form._nome.chk.checked){
-        nomeImp = form._nome.inp.value.trim().toUpperCase();
-        if(!nomeImp){ st.className="status erro"; st.textContent="Escreva o nome que vai impresso, ou desmarque a opção."; form._nome.inp.focus(); return; }
-        preco += form._nome.preco; partes.push('nome "'+nomeImp+'"');
-      }
-      var qtd = Math.max(1,Math.min(20,parseInt(q.value,10)||1));
-      preco = Math.round(preco*100)/100;
-      var item = {id:Date.now()+Math.random(),titulo:p.titulo(estado),detalhes:partes.join(", "),unit:preco,qtd:qtd};
-      carrinho.push(item); salvar(); render();
-      var msg = "Adicionado: "+qtd+" "+item.titulo+". Total do pedido: "+brl(totalGeral())+".";
-      st.textContent = msg; anunciar(msg);
+    sel.addEventListener("change",montar);
+    rm.addEventListener("click",function(){
+      box.remove();
+      if(!$("pecas").children.length) novaPeca(false);
+      numerar(); atualizarTotal(true); $("pecas-t").focus();
     });
-    c.appendChild(form);
-    sec.appendChild(c);
-    return sec;
+    $("pecas").appendChild(box); numerar();
+    if(foco) sel.focus();
   }
 
-  function totalGeral(){return carrinho.reduce(function(s,i){return s+i.unit*i.qtd;},0);}
-  function totalPecas(){return carrinho.reduce(function(s,i){return s+i.qtd;},0);}
-  function salvar(){try{localStorage.setItem("bs-carrinho",JSON.stringify(carrinho));}catch(e){}}
-
-  function render(){
-    if($("conferir")){ $("conferir").hidden = true; $("enviar").hidden = false; }
-    var ol = $("itens"); ol.innerHTML="";
-    $("vazio").hidden = carrinho.length>0;
-    carrinho.forEach(function(i){
-      var li = el("li"); var d = el("div",{class:"lin"});
-      var tx = el("span"); tx.appendChild(el("strong",null,i.qtd+"× "+i.titulo));
-      if(i.detalhes) tx.appendChild(document.createTextNode(" · "+i.detalhes));
-      d.appendChild(tx);
-      d.appendChild(el("span",{class:"subtotal"},brl(i.unit*i.qtd)));
-      li.appendChild(d);
-      var rm = el("button",{type:"button",class:"btn-remover"},"Remover "+i.titulo);
-      rm.addEventListener("click",function(){
-        carrinho = carrinho.filter(function(x){return x.id!==i.id;}); salvar(); render();
-        anunciar("Removido: "+i.titulo+". Total: "+brl(totalGeral())+"."); $("resumo-t").focus();
-      });
-      li.appendChild(rm); ol.appendChild(li);
+  function numerar(){
+    var lista=$("pecas").children;
+    Array.prototype.forEach.call(lista,function(b,i){
+      var h=b.querySelector("h3"); b._num=i+1;
+      b.setAttribute("aria-label","Peça "+(i+1));
+      b.querySelector(".btn-remover").textContent="Remover a peça "+(i+1);
+      b.querySelector(".btn-remover").hidden=lista.length===1;
     });
-    $("total").textContent = brl(totalGeral());
-    var n = totalPecas(); $("pecas").textContent = n===1?"1 peça":n+" peças";
   }
 
-  function mensagem(){
-    var papel = document.querySelector('input[name="cli-papel"]:checked');
-    var L = ["*PEDIDO DE ROUPAS · BLIND SPORTS*","","Nome: "+$("cli-nome").value.trim()];
-    if($("cli-tel").value.trim()) L.push("WhatsApp: "+$("cli-tel").value.trim());
-    if(papel) L.push("Participo como: "+papel.value);
-    L.push("");
-    carrinho.forEach(function(i,k){ L.push((k+1)+") "+i.qtd+"x "+i.titulo+(i.detalhes?" · "+i.detalhes:"")+" — "+brl(i.unit*i.qtd)); });
-    L.push(""); L.push("Peças: "+totalPecas()); L.push("*Total: "+brl(totalGeral())+"*");
-    L.push(""); L.push("Vou fazer o PIX pelo app do banco (chave blindsportsbrasil@gmail.com) e envio o comprovante aqui.");
+  function pecasDoPedido(){
+    return Array.prototype.map.call($("pecas").children,function(b){return {box:b,it:b._ler()};}).filter(function(x){return x.it.p;});
+  }
+
+  function atualizarTotal(falar){
+    var tot=0,n=0;
+    pecasDoPedido().forEach(function(x){var r=calcula(x.it);if(!r.erro){tot+=r.subtotal;n+=r.qtd;}});
+    var txt=brl(tot), pc=n===1?"1 peça":n+" peças";
+    $("total").textContent=txt; $("qtd-pecas").textContent=pc;
+    $("barra").textContent="Total: "+txt+" · "+pc;
+    if(falar) anunciar("Total do pedido: "+txt+", "+pc+".",700);
+  }
+
+  $("pecas").addEventListener("change",function(ev){
+    var b=ev.target.closest(".peca"); if(b&&b._atualizar) b._atualizar(); atualizarTotal(true);
+  });
+  $("pecas").addEventListener("input",function(ev){
+    var b=ev.target.closest(".peca"); if(b&&b._atualizar) b._atualizar(); atualizarTotal(false);
+  });
+  $("mais").addEventListener("click",function(){novaPeca(true);anunciar("Nova peça adicionada. Escolha qual é a peça.");});
+
+  /* ---------- envio ---------- */
+  var ultimo=null;
+  function dados(){
+    var papel=document.querySelector('input[name="cli-papel"]:checked');
+    return {nome:$("cli-nome").value.trim(),tel:$("cli-tel").value.trim(),papel:papel?papel.value:"",site:$("site").value};
+  }
+  function textoPedido(d,linhas,total){
+    var L=["*PEDIDO DE ROUPAS · BLIND SPORTS*","","Nome: "+d.nome,"WhatsApp: "+d.tel];
+    if(d.papel) L.push("Participo como: "+d.papel);
+    L.push(""); linhas.forEach(function(l,i){L.push((i+1)+") "+l);}); L.push("","*Total: "+brl(total)+"*");
     return L.join("\n");
   }
+  function falha(msg,foco){$("erro").textContent=msg;if(foco)foco.focus();}
 
   $("enviar").addEventListener("click",function(){
-    var e = $("msg-erro"); e.textContent="";
-    if(!$("cli-nome").value.trim()){ e.textContent="Preencha seu nome no item 1 antes de enviar."; $("cli-nome").focus(); return; }
-    if(!carrinho.length){ e.textContent="Adicione pelo menos uma peça antes de enviar."; $("produtos-t").focus(); return; }
-    $("previa").textContent = mensagem().replace(/\*/g,"");
-    $("conferir").hidden = false; $("enviar").hidden = true;
-    $("conferir-t").focus();
+    $("erro").textContent=""; $("plano-b").hidden=true;
+    var d=dados();
+    if(!d.nome) return falha("Preencha seu nome em Seus dados.",$("cli-nome"));
+    if(d.tel.replace(/\D/g,"").length<10) return falha("Preencha seu WhatsApp com DDD em Seus dados.",$("cli-tel"));
+    var lista=pecasDoPedido();
+    if(!lista.length) return falha("Escolha pelo menos uma peça.",$("pecas").querySelector("select"));
+    var linhas=[],total=0;
+    for(var i=0;i<lista.length;i++){
+      var r=calcula(lista[i].it);
+      if(r.erro) return falha("Peça "+lista[i].box._num+": "+r.erro,lista[i].box._campo(r.campo));
+      linhas.push(r.qtd+"x "+r.texto+" — "+brl(r.subtotal)); total+=r.subtotal;
+    }
+    total=Math.round(total*100)/100;
+    ultimo={d:d,linhas:linhas,total:total};
+    var itens=lista.map(function(x){var it=x.it;return {p:it.p,o:it.o,tam:it.tam,x:it.x,nome:it.nome,q:it.q};});
+    var btn=$("enviar"); btn.disabled=true; btn.textContent="Enviando…"; anunciar("Enviando o pedido.");
+    fetch(ENDPOINT,{method:"POST",body:JSON.stringify({nome:d.nome,tel:d.tel,papel:d.papel,site:d.site,itens:itens})})
+      .then(function(r){return r.json();})
+      .then(function(res){
+        if(!res.ok) throw new Error(res.erro||"erro");
+        confirmar(res.numero,res.linhas||linhas,res.total);
+      })
+      .catch(function(err){
+        btn.disabled=false; btn.textContent="Enviar pedido";
+        var m=err&&err.message&&err.message!=="Failed to fetch"&&err.message!=="erro"?err.message:"Não conseguimos enviar agora.";
+        falha(m+" Tente de novo em instantes ou use o botão do WhatsApp abaixo.");
+        $("plano-b").hidden=false;
+      });
   });
-  function fecharConferencia(){ $("conferir").hidden = true; $("enviar").hidden = false; }
-  $("confirmar").addEventListener("click",function(){
-    window.open("https://wa.me/"+ZAP+"?text="+encodeURIComponent(mensagem()),"_blank","noopener");
-    anunciar("WhatsApp aberto com o seu pedido. Envie a mensagem, faça o PIX no app do banco e mande o comprovante na mesma conversa.");
+
+  $("zap-pedido").addEventListener("click",function(){
+    if(!ultimo) return;
+    window.open("https://wa.me/"+ZAP+"?text="+encodeURIComponent(textoPedido(ultimo.d,ultimo.linhas,ultimo.total)),"_blank","noopener");
   });
-  $("corrigir").addEventListener("click",function(){ fecharConferencia(); $("produtos-t").focus(); });
-  ["cli-nome","cli-tel"].forEach(function(id){ $(id).addEventListener("input",fecharConferencia); });
-  document.querySelectorAll('input[name="cli-papel"]').forEach(function(r){ r.addEventListener("change",fecharConferencia); });
+
+  function confirmar(num,linhas,total){
+    $("formulario").hidden=true; $("barra").hidden=true;
+    $("conf-num").textContent=num;
+    var ul=$("conf-itens"); ul.innerHTML=""; linhas.forEach(function(l){ul.appendChild(el("li",null,l));});
+    $("conf-total").textContent=brl(total); $("conf-total2").textContent=brl(total);
+    $("confirmado").hidden=false; $("conf-t").textContent="Pedido "+num+" recebido"; $("conf-t").focus();
+    $("zap-comprovante").onclick=function(){
+      var t="Olá, Renata! Segue o comprovante do PIX do pedido "+num+" ("+ultimo.d.nome+"), total "+brl(total)+".";
+      window.open("https://wa.me/"+ZAP+"?text="+encodeURIComponent(t),"_blank","noopener");
+    };
+  }
+  $("novo").addEventListener("click",function(){location.reload();});
 
   $("copiar").addEventListener("click",function(){
-    var chave = $("chave").textContent;
-    var ok = function(){anunciar("Chave PIX copiada."); $("copiar").textContent="Chave copiada ✓"; setTimeout(function(){$("copiar").textContent="Copiar chave PIX";},2500);};
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(chave).then(ok,function(){fallback();}); } else fallback();
-    function fallback(){ var t=el("textarea"); t.value=chave; document.body.appendChild(t); t.select(); try{document.execCommand("copy");ok();}catch(x){} t.remove(); }
+    var chave=$("chave").textContent;
+    var ok=function(){anunciar("Chave PIX copiada.");$("copiar").textContent="Chave copiada ✓";setTimeout(function(){$("copiar").textContent="Copiar chave PIX";},2500);};
+    function fb(){var t=el("textarea");t.value=chave;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok();}catch(x){}t.remove();}
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(chave).then(ok,fb); else fb();
   });
 
-  $("limpar").addEventListener("click",function(){
-    if(!carrinho.length) return;
-    if(confirm("Apagar todas as peças do pedido?")){ carrinho=[]; salvar(); render(); anunciar("Pedido limpo."); }
-  });
-
-  /* ---------- tabelas ---------- */
+  /* ---------- tabelas de medidas ---------- */
+  var TABELAS=[
+    {t:"Camisa masculina (vale também para corta-vento e moletom)",img:"medidas-camisa-masc",col:["PP","P","M","G","GG","XG"],lin:[["Altura da frente","62","64","66","68","70","76"],["Busto","92","100","108","116","120","124"],["Cintura","68-80","76-88","84-96","90-104","101-118","103-121"],["Quadril","57-96","60-100","72-104","75-108","75-120","80-124"],["Altura da manga","33","35","37","39","39","41"],["Circunferência da manga","27","29","31","33","34","35"],["Altura das costas","62","66","70","72","78","82"]]},
+    {t:"Camisa feminina",img:"medidas-camisa-fem",col:["PP","P","M","G","GG","XG"],lin:[["Altura da frente","52","56","60","64","66","68"],["Busto","76","84","92","100","108","116"],["Cintura","52-58","61-70","70-82","77-89","84-96","91-103"],["Quadril","44-72","50-80","56-88","62-96","68-100","74-106"],["Altura da manga","32","34","36","38","40","42"],["Circunferência da manga","24","28","32","36","40","44"],["Altura das costas","56","60","64","68","72","76"]]},
+    {t:"Camisa feminina, tamanho especial",img:"medidas-camisa-fem-especial",col:["XG1","XG2","XG3"],lin:[["Altura da frente","70","72","74"],["Busto","124","132","140"],["Cintura","98-110","105-117","112-124"],["Quadril","80-86","86-92","92-98"],["Altura da manga","44","46","48"],["Circunferência da manga","48","52","56"],["Altura das costas","80","84","88"]]},
+    {t:"Macaquinho feminino",img:"medidas-macaquinho",col:["PP","P","M","G","GG","XG","XG1"],lin:[["Busto","73-79","80-86","87-92","93-98","99-106","107-114","115-122"],["Cintura","54-60","61-66","67-72","73-78","79-86","87-92","95-98"],["Quadril","83-89","90-96","97-102","103-108","109-116","117-124","125-132"],["Coxa","38-43","44-49","50-56","57-62","63-68","69-76","75-84"]]},
+    {t:"Bermuda masculina (vale também para a calça)",img:"medidas-bermuda-masc",col:["P (38)","M (40)","G (42)","GG (44)","XG (46)"],lin:[["Cintura","74","80","86","92","98"],["Quadril","83","90","97","104","111"],["Comprimento lateral","38","40","42","44","46"],["Entre pernas","19","22","25","28","31"],["Coxa","53","55","57","59","61"]]},
+    {t:"Bermuda feminina (vale também para a calça)",img:"medidas-bermuda-fem",col:["P (38)","M (40)","G (42)","GG (44)","XG (46)"],lin:[["Cintura","68","74","80","86","92"],["Quadril","76","83","90","97","104"],["Comprimento lateral","36","38","40","42","44"],["Entre pernas","16","19","22","25","28"],["Coxa","51","53","55","57","59"]]}
+  ];
   TABELAS.forEach(function(tb){
-    var d = el("details"); d.appendChild(el("summary",null,tb.t));
-    var w = el("div",{class:"tabela-rolagem"});
-    var t = el("table"); t.appendChild(el("caption",null,tb.t+", em centímetros"));
-    var th = el("thead"); var tr = el("tr"); tr.appendChild(el("th",{scope:"col"},"Medida"));
+    var d=el("details"); d.appendChild(el("summary",null,tb.t));
+    var w=el("div",{class:"rolagem"}), t=el("table");
+    t.appendChild(el("caption",null,tb.t+", em centímetros"));
+    var th=el("thead"),tr=el("tr"); tr.appendChild(el("th",{scope:"col"},"Medida"));
     tb.col.forEach(function(c){tr.appendChild(el("th",{scope:"col"},c));}); th.appendChild(tr); t.appendChild(th);
-    var tbd = el("tbody");
-    tb.lin.forEach(function(l){ var r=el("tr"); r.appendChild(el("th",{scope:"row"},l[0])); l.slice(1).forEach(function(v){r.appendChild(el("td",null,v));}); tbd.appendChild(r); });
+    var tbd=el("tbody");
+    tb.lin.forEach(function(l){var r=el("tr");r.appendChild(el("th",{scope:"row"},l[0]));l.slice(1).forEach(function(v){r.appendChild(el("td",null,v));});tbd.appendChild(r);});
     t.appendChild(tbd); w.appendChild(t); d.appendChild(w);
-    var img = FOTOS_TABELA[tb.t];
-    if(img) d.appendChild(el("img",{src:"img/"+img+".jpg",alt:"Desenho de onde medir: "+tb.t+". Os números estão na tabela acima.",loading:"lazy",style:"max-width:100%;height:auto;margin:0 0 1rem"}));
+    d.appendChild(el("img",{src:"img/"+tb.img+".jpg",alt:"Desenho de onde medir: "+tb.t+". Os números estão na tabela acima.",loading:"lazy",style:"max-width:100%;height:auto;margin:0 0 1rem"}));
     $("tabelas").appendChild(d);
   });
 
-  ["produtos-t","resumo-t"].forEach(function(id){$(id).setAttribute("tabindex","-1");});
-  var lista = $("lista-produtos");
-  PRODUTOS.forEach(function(p){ lista.appendChild(montarProduto(p)); });
-  render();
+  novaPeca(false);
+  atualizarTotal(false);
 })();
 </script>
 </body>
