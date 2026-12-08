@@ -261,6 +261,7 @@ strong { font-weight: 700; }
 .preco__valor { margin: 0; font-weight: 800; font-size: clamp(56px, 7vw, 76px); line-height: 1; color: var(--oliva); letter-spacing: -.02em; }
 .preco__moeda { font-size: .4em; vertical-align: .9em; margin-right: 6px; font-weight: 700; }
 .preco__per { font-size: .3em; font-weight: 600; color: var(--tinta-2); margin-left: 4px; letter-spacing: 0; }
+.preco__chamada em { font-style: italic; color: var(--verde); }
 .preco__chamada { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(28px, 3vw, 34px); line-height: 1.15; color: var(--verde-escuro); }
 .preco__nota { margin: 14px 0 24px; color: var(--tinta-2); font-size: 16px; }
 .honesto { margin-top: 26px; padding-top: 22px; border-top: 1px dashed var(--cinza); }
@@ -278,7 +279,18 @@ strong { font-weight: 700; }
   aspect-ratio: 5 / 4; border-radius: 20px; display: flex; flex-direction: column; justify-content: flex-end;
   padding: clamp(24px, 4vw, 40px); position: relative; overflow: hidden; box-shadow: var(--sombra);
 }
-.projeto__arte--adc { background: var(--verde); color: var(--creme); }
+.projeto__arte--adc { background: var(--verde); color: var(--creme); justify-content: center; align-items: center; gap: 18px; }
+.adc__logo { position: relative; width: 100%; max-width: 440px; height: auto; display: block; }
+.adc__rodape { position: relative; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(243, 235, 225, .75); text-align: center; }
+.redes { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+.redes a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  border: 1.5px solid var(--verde); color: var(--verde); font-weight: 700; font-size: 14px; text-decoration: none;
+  transition: background .15s ease, color .15s ease;
+}
+.redes a:hover { background: var(--verde); color: var(--creme); }
+.redes svg { width: 17px; height: 17px; flex: none; }
+@media (max-width: 560px) { .adc__rodape { font-size: 10.5px; letter-spacing: .14em; } }
 .projeto__arte--adc::before {
   content: ''; position: absolute; right: -18%; top: -22%; width: 70%; aspect-ratio: 1; border-radius: 50%;
   border: 2px solid rgba(169, 187, 99, .55); box-shadow: 0 0 0 28px rgba(169, 187, 99, .08), 0 0 0 56px rgba(169, 187, 99, .05);

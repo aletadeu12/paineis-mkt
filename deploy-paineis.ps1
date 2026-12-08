@@ -75,6 +75,7 @@ $copies = @(
     @{ label = "Site Marcela (config)";      src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\js\config.js";          dst = "$REPO_DIR\marcela\assets\js\config.js" },
     @{ label = "Site Marcela (js)";          src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\js\site.js";            dst = "$REPO_DIR\marcela\assets\js\site.js" },
     @{ label = "Site Marcela (retrato)";     src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\img\marcela-retrato.jpg"; dst = "$REPO_DIR\marcela\assets\img\marcela-retrato.jpg" },
+    @{ label = "Site Marcela (logo ADC)";    src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\img\logo-adc.png";        dst = "$REPO_DIR\marcela\assets\img\logo-adc.png" },
     @{ label = "Site Marcela (favicon)";     src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\img\favicon.svg";       dst = "$REPO_DIR\marcela\assets\img\favicon.svg" },
     # Cartao digital da Marcela (QR de eventos) -- fonte: Marcela-Pinheiro-GF\CARTAO-DIGITAL
     @{ label = "Cartao Marcela (pagina)";   src = "$CLIENTES\Marcela-Pinheiro-GF\CARTAO-DIGITAL\index.html";            dst = "$REPO_DIR\marcela\cartao\index.html" },
