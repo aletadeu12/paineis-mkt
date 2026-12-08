@@ -284,7 +284,7 @@ strong { font-weight: 700; }
   border: 2px solid rgba(169, 187, 99, .55); box-shadow: 0 0 0 28px rgba(169, 187, 99, .08), 0 0 0 56px rgba(169, 187, 99, .05);
 }
 .adc__nome { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 4.6vw, 52px); line-height: 1; position: relative; }
-.adc__sub { font-family: var(--serif); font-style: italic; font-size: clamp(18px, 2.2vw, 24px); color: var(--oliva-claro); margin-top: 10px; position: relative; }
+.adc__sub { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: clamp(22px, 2.8vw, 30px); color: var(--oliva-claro); margin-top: 10px; position: relative; }
 
 /* Horizonte Delas: referência ao kit do evento (navy/dourado), em homenagem à Heridian */
 .projeto__arte--hd { background: linear-gradient(180deg, #1E2033 0%, #262a44 100%); color: #EDE7DD; }
