@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Além das Contas, tem emoção?</title>
+<meta name="description" content="Além das Contas, tem emoção? Podcast sobre dinheiro e a vida que acontece por trás dele, com Marcela Pinheiro e Vanessa Cabral.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3EBE1">
+<meta property="og:title" content="Além das Contas, tem emoção?">
+<meta property="og:description" content="Dinheiro e a vida que acontece por trás dele. Planejadora financeira + psicanalista, sem julgamento.">
+<meta property="og:image" content="https://aletadeu12.github.io/paineis-mkt/alemdascontas/avatar-adc.png">
+<link rel="icon" href="avatar-adc.png">
+<link rel="apple-touch-icon" href="avatar-adc.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --creme:#F3EBE1; --cartao:#FBF7F1; --verde:#1B6A39; --cacau:#6B4F3F; --oliva:#83983A;
+    --tinta:#1A1A1A; --texto:#4A443E; --suave:#857A6E; --linha:#E2D6C6;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{background:var(--creme)}
+  body{
+    min-height:100vh; color:var(--tinta); -webkit-font-smoothing:antialiased;
+    font-family:Montserrat, -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+  main{max-width:440px; margin:0 auto; padding:44px 16px 40px}
+
+  /* ---------- marca ---------- */
+  .marca{text-align:center}
+  .logo{width:100%; max-width:340px; height:auto; display:block; margin:0 auto}
+  .tag{
+    display:inline-block; margin-top:22px; font-size:11.5px; font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--oliva);
+  }
+  h1{
+    font-family:"Playfair Display", Georgia, serif; font-weight:600; font-size:25px; line-height:1.22;
+    margin:10px auto 0; max-width:340px; text-wrap:balance;
+  }
+  h1 em{font-weight:500; color:var(--cacau)}
+  .bio{color:var(--texto); font-size:14.5px; line-height:1.55; margin:10px auto 0; max-width:320px}
+
+  /* ---------- canais ---------- */
+  .canais{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:28px}
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:9px; min-height:52px; padding:0 14px;
+    border-radius:999px; font-weight:600; font-size:15px; text-decoration:none; transition:transform .12s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn svg{width:19px; height:19px; flex:none}
+  .btn-principal{grid-column:1 / -1; min-height:58px; background:var(--verde); color:var(--creme); font-size:16px}
+  .btn-sec{background:var(--cartao); color:var(--tinta); border:1px solid var(--linha)}
+
+  /* ---------- anfitriãs ---------- */
+  .rotulo{
+    display:flex; align-items:center; gap:12px; margin:42px 0 14px; color:var(--suave);
+    font-size:11.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+  }
+  .rotulo::after{content:""; flex:1; height:1px; background:var(--linha)}
+
+  .pessoa{
+    background:var(--cartao); border:1px solid var(--linha); border-radius:20px;
+    padding:18px; margin-bottom:12px; border-left:5px solid var(--cor);
+  }
+  .pessoa.marcela{--cor:var(--verde)}
+  .pessoa.vanessa{--cor:var(--cacau)}
+  .pessoa .papel{font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--cor)}
+  .pessoa h2{font-family:"Playfair Display", Georgia, serif; font-size:22px; font-weight:700; margin-top:4px}
+  .pessoa p{color:var(--texto); font-size:14px; line-height:1.55; margin-top:6px}
+  .links{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .link{
+    display:inline-flex; align-items:center; gap:7px; max-width:100%; padding:10px 14px; border-radius:999px;
+    background:var(--creme); color:var(--tinta); font-size:13px; font-weight:600; text-decoration:none;
+  }
+  .link span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .link svg{width:15px; height:15px; flex:none}
+  .link.zap{background:var(--cor); color:var(--creme)}
+
+  .convite{
+    margin-top:30px; padding:20px; border-radius:20px; background:var(--verde); color:var(--creme); text-align:center;
+  }
+  .convite b{font-family:"Playfair Display", Georgia, serif; font-style:italic; font-weight:500; font-size:20px; display:block}
+  .convite p{font-size:13.5px; line-height:1.5; margin-top:6px; opacity:.88}
+
+  footer{text-align:center; margin-top:32px; color:var(--suave); font-size:12.5px; line-height:1.6}
+  footer b{color:var(--tinta); font-weight:600}
+</style>
+</head>
+<body>
+<main>
+
+  <section class="marca">
+    <img class="logo" src="logo-adc.png" alt="Além das Contas, tem emoção? Podcast" width="1000" height="234">
+    <span class="tag">Podcast · Primeiro episódio em breve</span>
+    <h1>Dinheiro e a vida que <em>acontece por trás dele.</em></h1>
+    <p class="bio">Uma planejadora financeira e uma psicanalista juntam o número e a história. Sem julgamento e sem fórmula mágica.</p>
+  </section>
+
+  <div class="canais">
+    <a class="btn btn-principal" href="https://www.youtube.com/@alem.dascontas" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>
+      Canal no YouTube
+    </a>
+    <a class="btn btn-sec" href="https://www.instagram.com/alem.dascontas" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      Instagram
+    </a>
+    <a class="btn btn-sec" href="https://www.tiktok.com/@alem.dascontas" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></svg>
+      TikTok
+    </a>
+  </div>
+
+  <div class="rotulo">Fale com a gente</div>
+
+  <article class="pessoa marcela">
+    <div class="papel">O número</div>
+    <h2>Marcela Pinheiro</h2>
+    <p>Planejadora financeira. Organiza, planeja e ajuda a construir um futuro possível.</p>
+    <div class="links">
+      <a class="link zap" href="https://wa.me/5511976150563?text=Vim%20pelo%20Al%C3%A9m%20das%20Contas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg><span>WhatsApp da Marcela</span></a>
+      <a class="link" href="https://www.instagram.com/marcelapinheirogf/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@marcelapinheirogf</span></a>
+    </div>
+  </article>
+
+  <article class="pessoa vanessa">
+    <div class="papel">A história</div>
+    <h2>Vanessa Cabral</h2>
+    <p>Psicanalista. Olha para o que você sente, o que se repete e por que o plano não sai do papel.</p>
+    <div class="links">
+      <a class="link zap" href="https://wa.me/5511998277901?text=Vim%20pelo%20Al%C3%A9m%20das%20Contas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg><span>WhatsApp da Vanessa</span></a>
+      <a class="link" href="https://www.instagram.com/vanessacabralpsicanalista/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@vanessacabralpsicanalista</span></a>
+    </div>
+  </article>
+
+  <div class="convite">
+    <b>tem emoção?</b>
+    <p>Siga o canal para saber quando o primeiro episódio for ao ar.</p>
+  </div>
+
+  <footer>
+    <b>@alem.dascontas</b> · YouTube, Instagram e TikTok
+  </footer>
+
+</main>
+</body>
+</html>

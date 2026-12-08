@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marcela Pinheiro</title>
+<meta name="description" content="Marcela Pinheiro, planejadora financeira. Contato, site, podcast Além das Contas e Horizonte Delas com a Heridian.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F8F5EE">
+<meta property="og:title" content="Marcela Pinheiro · Planejadora Financeira">
+<meta property="og:description" content="Você não precisa de mais um plano. Precisa de alguém olhando junto todo mês. Salve meu contato.">
+<meta property="og:image" content="https://aletadeu12.github.io/paineis-mkt/marcela/cartao/foto-marcela.jpg">
+<link rel="icon" href="foto-marcela.jpg">
+<link rel="apple-touch-icon" href="foto-marcela.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#1B6A39; --verde-escuro:#124A27; --oliva:#83983A; --oliva-claro:#A9BB63;
+    --creme:#F8F5EE; --creme-2:#EFEADF; --cinza:#D9D4C7; --tinta:#1A1A1A; --tinta-2:#4A4A44;
+    --branco:#FFFFFF; --cacau:#6B4F3F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{background:var(--creme)}
+  body{
+    min-height:100vh; color:var(--tinta); -webkit-font-smoothing:antialiased;
+    font-family:Montserrat, -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+  main{max-width:440px; margin:0 auto; padding:0 16px 40px}
+
+  /* ---------- topo verde ---------- */
+  .topo{
+    margin:0 -16px; padding:44px 16px 74px; text-align:center;
+    background:var(--verde-escuro); color:var(--creme); border-radius:0 0 28px 28px;
+  }
+  .eyebrow{font-size:11.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--oliva-claro)}
+  .topo h1{
+    font-family:"Playfair Display", Georgia, serif; font-weight:700; font-size:36px; line-height:1.08;
+    letter-spacing:-.01em; margin-top:10px;
+  }
+  .topo .frase{
+    font-family:"Playfair Display", Georgia, serif; font-style:italic; font-weight:500;
+    font-size:17px; line-height:1.4; margin:14px auto 0; max-width:310px; color:rgba(248,245,238,.85);
+  }
+  .foto{
+    width:132px; height:132px; border-radius:50%; object-fit:cover; display:block;
+    margin:-62px auto 0; position:relative;
+    box-shadow:0 0 0 5px var(--creme), 0 12px 32px -12px rgba(18,74,39,.45);
+  }
+  .valores{text-align:center; margin-top:14px; font-size:13px; color:var(--tinta-2)}
+  .valores b{color:var(--verde); font-weight:700}
+
+  /* ---------- ações ---------- */
+  .acoes{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:24px}
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:9px; min-height:52px; padding:0 14px;
+    border-radius:999px; font-weight:700; font-size:14.5px; text-decoration:none; transition:transform .12s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn svg{width:19px; height:19px; flex:none}
+  .btn-principal{
+    grid-column:1 / -1; min-height:58px; background:var(--oliva); color:var(--tinta); font-size:16px;
+    box-shadow:0 8px 20px -10px rgba(131,152,58,.9);
+  }
+  .btn-sec{background:var(--branco); color:var(--verde-escuro); border:2px solid var(--verde)}
+
+  /* ---------- contato em lista ---------- */
+  .rotulo{
+    display:flex; align-items:center; gap:12px; margin:40px 0 14px; color:var(--verde);
+    font-size:11.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+  }
+  .rotulo::after{content:""; flex:1; height:1px; background:var(--cinza)}
+
+  .lista{background:var(--branco); border:1px solid var(--cinza); border-radius:18px; overflow:hidden}
+  .item{
+    display:flex; align-items:center; gap:14px; padding:15px 16px; text-decoration:none; color:var(--tinta);
+    border-top:1px solid var(--creme-2);
+  }
+  .item:first-child{border-top:0}
+  .ico{
+    width:40px; height:40px; border-radius:12px; flex:none; display:grid; place-items:center;
+    background:var(--creme-2); color:var(--verde);
+  }
+  .ico svg{width:19px; height:19px}
+  .item .txt{min-width:0; flex:1}
+  .item .t{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--tinta-2)}
+  .item .v{font-size:15px; font-weight:600; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .item .seta{color:var(--oliva); font-weight:700; flex:none}
+
+  /* ---------- projetos ---------- */
+  .projeto{
+    background:var(--branco); border:1px solid var(--cinza); border-radius:18px; padding:18px; margin-bottom:12px;
+  }
+  .projeto .tipo{font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--oliva)}
+  .projeto h2{font-family:"Playfair Display", Georgia, serif; font-size:21px; font-weight:700; color:var(--verde-escuro); margin-top:6px; line-height:1.2}
+  .projeto p{color:var(--tinta-2); font-size:14px; line-height:1.55; margin-top:8px}
+  .adc-logo{display:block; width:100%; max-width:260px; height:auto; margin:4px 0 6px}
+  .hd{background:var(--verde-escuro); border-color:var(--verde-escuro)}
+  .hd .tipo{color:var(--oliva-claro)}
+  .hd h2{color:var(--creme); font-style:italic; font-weight:500}
+  .hd h2 small{display:block; font-family:Montserrat, sans-serif; font-style:normal; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:rgba(248,245,238,.7); margin-top:6px}
+  .hd p{color:rgba(248,245,238,.82)}
+  .links{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .link{
+    display:inline-flex; align-items:center; gap:7px; max-width:100%; padding:10px 14px; border-radius:999px;
+    background:var(--creme-2); color:var(--verde-escuro); font-size:13px; font-weight:600; text-decoration:none;
+  }
+  .link span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .link svg{width:15px; height:15px; flex:none}
+  .link.forte{background:var(--verde); color:var(--creme)}
+  .hd .link{background:rgba(248,245,238,.12); color:var(--creme)}
+  .hd .link.forte{background:var(--oliva); color:var(--tinta)}
+
+  footer{text-align:center; margin-top:34px; color:var(--tinta-2); font-size:12.5px; line-height:1.6}
+  footer b{color:var(--verde-escuro); font-weight:700}
+</style>
+</head>
+<body>
+<main>
+
+  <header class="topo">
+    <div class="eyebrow">Planejadora Financeira</div>
+    <h1>Marcela Pinheiro</h1>
+    <p class="frase">Você não precisa de mais um plano. Precisa de alguém olhando junto todo mês.</p>
+  </header>
+  <img class="foto" src="foto-marcela.jpg" alt="Foto de Marcela Pinheiro" width="132" height="132">
+
+  <div class="acoes">
+    <a class="btn btn-principal" href="https://aletadeu12.github.io/paineis-mkt/marcela/#contato" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>
+      Quero conversar
+    </a>
+    <a class="btn btn-sec" href="marcela-pinheiro.vcf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/><path d="M19 8v6M16 11h6"/></svg>
+      Salvar contato
+    </a>
+    <a class="btn btn-sec" href="https://wa.me/5511976150563?text=Ol%C3%A1%20Marcela%2C%20peguei%20seu%20contato%20pelo%20cart%C3%A3o%20digital" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+
+  <div class="rotulo">Contato</div>
+  <nav class="lista">
+    <a class="item" href="tel:+5511976150563">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
+      <span class="txt"><span class="t">Celular</span><span class="v" style="display:block">(11) 97615-0563</span></span><span class="seta">→</span>
+    </a>
+    <a class="item" href="mailto:marcelapinheirogf@gmail.com">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+      <span class="txt"><span class="t">E-mail</span><span class="v" style="display:block">marcelapinheirogf@gmail.com</span></span><span class="seta">→</span>
+    </a>
+    <a class="item" href="https://aletadeu12.github.io/paineis-mkt/marcela/#metodo" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+      <span class="txt"><span class="t">Site</span><span class="v" style="display:block">Conheça o Método</span></span><span class="seta">→</span>
+    </a>
+    <a class="item" href="https://www.instagram.com/marcelapinheirogf/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+      <span class="txt"><span class="t">Instagram</span><span class="v" style="display:block">@marcelapinheirogf</span></span><span class="seta">→</span>
+    </a>
+  </nav>
+
+  <div class="rotulo">Projetos</div>
+
+  <article class="projeto">
+    <div class="tipo">Podcast · com Vanessa Cabral, psicanalista</div>
+    <img class="adc-logo" src="logo-adc.png" alt="Além das Contas, tem emoção? Podcast" width="1000" height="234">
+    <p>Dinheiro e a vida que acontece por trás dele.</p>
+    <div class="links">
+      <a class="link forte" href="https://aletadeu12.github.io/paineis-mkt/alemdascontas/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span>Conheça o projeto</span></a>
+    </div>
+  </article>
+
+  <article class="projeto hd">
+    <div class="tipo">Encontro</div>
+    <h2>Horizonte Delas<small>Heridian Patrimônio</small></h2>
+    <p>Jantar para mulheres falarem de trabalho, família e planos, com planejadoras à mesa.</p>
+    <div class="links">
+      <a class="link forte" href="https://wa.me/5511976150563?text=Quero%20um%20lugar%20na%20pr%C3%B3xima%20mesa%20do%20Horizonte%20Delas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21h16M6 21V10M18 21V10M3 10h18M12 3l9 7H3z"/></svg><span>Quero um lugar na mesa</span></a>
+      <a class="link" href="https://heridian.com.br/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Heridian</span></a>
+    </div>
+  </article>
+
+  <footer>
+    <b>Marcela Pinheiro</b> · Planejadora Financeira
+  </footer>
+
+</main>
+</body>
+</html>

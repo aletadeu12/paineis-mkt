@@ -75,7 +75,16 @@ $copies = @(
     @{ label = "Site Marcela (config)";      src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\js\config.js";          dst = "$REPO_DIR\marcela\assets\js\config.js" },
     @{ label = "Site Marcela (js)";          src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\js\site.js";            dst = "$REPO_DIR\marcela\assets\js\site.js" },
     @{ label = "Site Marcela (retrato)";     src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\img\marcela-retrato.jpg"; dst = "$REPO_DIR\marcela\assets\img\marcela-retrato.jpg" },
-    @{ label = "Site Marcela (favicon)";     src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\img\favicon.svg";       dst = "$REPO_DIR\marcela\assets\img\favicon.svg" }
+    @{ label = "Site Marcela (favicon)";     src = "$CLIENTES\Marcela-Pinheiro-GF\SITE-MARCELA\assets\img\favicon.svg";       dst = "$REPO_DIR\marcela\assets\img\favicon.svg" },
+    # Cartao digital da Marcela (QR de eventos) -- fonte: Marcela-Pinheiro-GF\CARTAO-DIGITAL
+    @{ label = "Cartao Marcela (pagina)";   src = "$CLIENTES\Marcela-Pinheiro-GF\CARTAO-DIGITAL\index.html";            dst = "$REPO_DIR\marcela\cartao\index.html" },
+    @{ label = "Cartao Marcela (contato)";  src = "$CLIENTES\Marcela-Pinheiro-GF\CARTAO-DIGITAL\marcela-pinheiro.vcf";  dst = "$REPO_DIR\marcela\cartao\marcela-pinheiro.vcf" },
+    @{ label = "Cartao Marcela (foto)";     src = "$CLIENTES\Marcela-Pinheiro-GF\CARTAO-DIGITAL\foto-marcela.jpg";      dst = "$REPO_DIR\marcela\cartao\foto-marcela.jpg" },
+    @{ label = "Cartao Marcela (logo ADC)"; src = "$CLIENTES\Marcela-Pinheiro-GF\CARTAO-DIGITAL\logo-adc.png";          dst = "$REPO_DIR\marcela\cartao\logo-adc.png" },
+    # Cartao digital do Alem das Contas -- fonte: ALEM-DAS-CONTAS-ADC\CARTAO-DIGITAL
+    @{ label = "Cartao ADC (pagina)";  src = "$CLIENTES\ALEM-DAS-CONTAS-ADC\CARTAO-DIGITAL\index.html";     dst = "$REPO_DIR\alemdascontas\index.html" },
+    @{ label = "Cartao ADC (logo)";    src = "$CLIENTES\ALEM-DAS-CONTAS-ADC\CARTAO-DIGITAL\logo-adc.png";   dst = "$REPO_DIR\alemdascontas\logo-adc.png" },
+    @{ label = "Cartao ADC (avatar)";  src = "$CLIENTES\ALEM-DAS-CONTAS-ADC\CARTAO-DIGITAL\avatar-adc.png"; dst = "$REPO_DIR\alemdascontas\avatar-adc.png" }
     # -- NOVOS CLIENTES: adicionar aqui ------------------------------------
     # Padrao: @{ label="[Nome]"; src="$CLIENTES\[SIGLA]\painel-[sigla].html"; dst="$REPO_DIR\[sigla]\index.html" }
     # Depois criar novo site Netlify apontando para publish dir = "[sigla]"
