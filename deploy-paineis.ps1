@@ -85,7 +85,12 @@ $copies = @(
     # Cartao digital do Alem das Contas -- fonte: ALEM-DAS-CONTAS-ADC\CARTAO-DIGITAL
     @{ label = "Cartao ADC (pagina)";  src = "$CLIENTES\ALEM-DAS-CONTAS-ADC\CARTAO-DIGITAL\index.html";     dst = "$REPO_DIR\alemdascontas\index.html" },
     @{ label = "Cartao ADC (logo)";    src = "$CLIENTES\ALEM-DAS-CONTAS-ADC\CARTAO-DIGITAL\logo-adc.png";   dst = "$REPO_DIR\alemdascontas\logo-adc.png" },
-    @{ label = "Cartao ADC (avatar)";  src = "$CLIENTES\ALEM-DAS-CONTAS-ADC\CARTAO-DIGITAL\avatar-adc.png"; dst = "$REPO_DIR\alemdascontas\avatar-adc.png" }
+    @{ label = "Cartao ADC (avatar)";  src = "$CLIENTES\ALEM-DAS-CONTAS-ADC\CARTAO-DIGITAL\avatar-adc.png"; dst = "$REPO_DIR\alemdascontas\avatar-adc.png" },
+    # Lista de interesse da mentoria ADC -- fonte: ALEM-DAS-CONTAS-ADC\LISTA-MENTORIA (LEIA-ME NAO vai)
+    @{ label = "Lista mentoria ADC (pagina)"; src = "$CLIENTES\ALEM-DAS-CONTAS-ADC\LISTA-MENTORIA\index.html"; dst = "$REPO_DIR\alemdascontas\lista\index.html" },
+    @{ label = "Lista mentoria ADC (privacidade)"; src = "$CLIENTES\ALEM-DAS-CONTAS-ADC\LISTA-MENTORIA\privacidade.html"; dst = "$REPO_DIR\alemdascontas\lista\privacidade.html" },
+    @{ label = "Lista mentoria ADC (logo)"; src = "$CLIENTES\ALEM-DAS-CONTAS-ADC\LISTA-MENTORIA\logo-adc.png"; dst = "$REPO_DIR\alemdascontas\lista\logo-adc.png" },
+    @{ label = "Lista mentoria ADC (avatar)"; src = "$CLIENTES\ALEM-DAS-CONTAS-ADC\LISTA-MENTORIA\avatar-adc.png"; dst = "$REPO_DIR\alemdascontas\lista\avatar-adc.png" }
     # -- NOVOS CLIENTES: adicionar aqui ------------------------------------
     # Padrao: @{ label="[Nome]"; src="$CLIENTES\[SIGLA]\painel-[sigla].html"; dst="$REPO_DIR\[sigla]\index.html" }
     # Depois criar novo site Netlify apontando para publish dir = "[sigla]"

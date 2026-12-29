@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lista de interesse da mentoria · Além das Contas</title>
+<meta name="description" content="Entre na lista de interesse da mentoria do Além das Contas e receba as informações em primeira mão. Sem compromisso.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3EBE1">
+<meta property="og:title" content="Na segunda eu começo? Bora começar por aqui.">
+<meta property="og:description" content="Lista de interesse da mentoria do Além das Contas, com Marcela Pinheiro e Vanessa Cabral.">
+<meta property="og:image" content="https://aletadeu12.github.io/paineis-mkt/alemdascontas/avatar-adc.png">
+<link rel="icon" href="avatar-adc.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#F3EBE1;--cartao:#FBF7F1;--verde:#1B6A39;--cacau:#6B4F3F;--tinta:#1A1A1A;--texto:#4A443E;--suave:#6F655B;--linha:#CFC0AD}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--creme);color:var(--tinta);font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;padding:32px 18px 44px}
+.logo{display:block;width:230px;height:auto;margin:0 auto 30px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:36px;line-height:1.12;text-wrap:balance}
+h1 em{color:var(--verde)}
+.intro{color:var(--texto);margin-top:14px}
+form{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:22px 18px;margin-top:26px}
+label.r,legend{display:block;font-weight:600;font-size:15px;margin-bottom:7px}
+.c{margin-bottom:20px;border:0}
+small{font-weight:400;color:var(--suave);font-size:14px}
+input[type=text],input[type=tel],input[type=email]{width:100%;min-height:50px;padding:0 14px;font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--linha);border-radius:11px}
+.o label{display:flex;align-items:center;gap:11px;min-height:46px;padding:9px 13px;margin-top:8px;border:1px solid var(--linha);border-radius:11px;background:#fff;font-size:15px;cursor:pointer}
+.o label:has(:checked){border-color:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+input[type=radio],input[type=checkbox]{accent-color:var(--verde);width:20px;height:20px;flex:none}
+.k{display:flex;gap:11px;font-size:14px;color:var(--texto);margin-bottom:18px}
+a{color:var(--verde)}
+button{width:100%;min-height:54px;border:0;border-radius:27px;background:var(--verde);color:#fff;font:600 16px Montserrat,Arial,sans-serif;cursor:pointer}
+button:hover{background:#14532c}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #83983A;outline-offset:2px}
+.erro{color:#6B4F3F;font-weight:600;font-size:14.5px;margin-bottom:14px}
+.ok{background:var(--verde);color:#fff;border-radius:18px;padding:28px 22px;margin-top:26px}
+.ok h2{font-family:"Playfair Display",Georgia,serif;font-size:27px;line-height:1.2;margin-bottom:8px}.ok a{color:#fff;font-weight:600}
+.quem{margin-top:26px;color:var(--texto);font-size:14.5px}
+.hp{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="logo-adc.png" alt="Além das Contas, tem emoção?" width="1000" height="234">
+<div id="topo">
+<h1>“Na segunda eu começo.” <em>Bora começar por aqui?</em></h1>
+<p class="intro">Marcela e Vanessa estão preparando a mentoria do Além das Contas. Deixe seu contato para receber as informações em primeira mão, sem compromisso.</p>
+</div>
+<form id="f" novalidate>
+  <div class="c"><label class="r" for="nome">Seu nome</label><input id="nome" name="nome" type="text" autocomplete="name"></div>
+  <div class="c"><label class="r" for="whats">WhatsApp com DDD</label><input id="whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"></div>
+  <div class="c"><label class="r" for="email">E-mail <small>(opcional)</small></label><input id="email" name="email" type="email" autocomplete="email"></div>
+  <fieldset class="c o"><legend>Qual conversa é mais a sua? <small>(opcional)</small></legend>
+    <label><input type="radio" name="momento" value="Culpa depois de comprar"> Culpa depois de comprar</label>
+    <label><input type="radio" name="momento" value="Dificuldade de dizer não"> Dificuldade de dizer não</label>
+    <label><input type="radio" name="momento" value="Na segunda eu começo"> “Na segunda eu começo”</label>
+    <label><input type="radio" name="momento" value="Liberdade sem depender de ninguém"> Liberdade sem depender de ninguém</label>
+  </fieldset>
+  <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
+  <label class="k"><input type="checkbox" name="consentimento" id="cons"><span>Autorizo Marcela Pinheiro e Vanessa Cabral a usar estes dados para falar comigo sobre a mentoria, conforme a <a href="privacidade.html">política de privacidade</a>.</span></label>
+  <p class="erro" role="alert" hidden></p>
+  <button type="submit">Quero entrar na lista</button>
+</form>
+<section class="ok" tabindex="-1" hidden>
+  <h2>Pronto, recebemos seu contato.</h2>
+  <p>Quando a mentoria abrir, a gente fala com você antes de divulgar. O canal no YouTube estreia em janeiro: <a href="https://www.youtube.com/@alem.dascontas">@alem.dascontas</a>.</p>
+</section>
+<p class="quem"><b>Marcela Pinheiro</b>, planejadora financeira, e <b>Vanessa Cabral</b>, psicanalista.</p>
+</main>
+<script>
+(function(){
+  // Mesmo recebedor do site da Marcela: grava na planilha "Leads — Site Marcela Pinheiro" e avisa por e-mail.
+  var URL_LEADS='https://script.google.com/macros/s/AKfycbw-JgAs3xZlBymfVaFhFhb1SQojon7OKdQQKZi49ObcBGymE7JWkaH1AFgfUXuHouTA/exec';
+  var NO_AR=location.hostname==='aletadeu12.github.io'; // fora do ar, só simula: nada é enviado
+  var f=document.getElementById('f'),er=f.querySelector('.erro'),ok=document.querySelector('.ok'),bt=f.querySelector('button'),q=new URLSearchParams(location.search);
+  function falha(m,id){er.textContent=m;er.hidden=false;document.getElementById(id).focus();}
+  f.whatsapp.addEventListener('input',function(){var d=this.value.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11),s=d;if(d.length>2)s='('+d.slice(0,2)+') '+d.slice(2);if(d.length>7)s='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);this.value=s;});
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();er.hidden=true;var d=new FormData(f);if(d.get('site'))return;
+    var n=d.get('nome').trim(),w=d.get('whatsapp').replace(/\D/g,''),e=d.get('email').trim();
+    if(n.length<2)return falha('Conte como podemos chamar você.','nome');
+    if(w.length<10)return falha('Confira o WhatsApp com DDD, por favor.','whats');
+    if(e&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return falha('Esse e-mail parece incompleto.','email');
+    if(!d.get('consentimento'))return falha('Para falarmos com você, marque a autorização.','cons');
+    var c={nome:n,whatsapp:w,email:e,assunto:'Mentoria 2027 · lista Além das Contas',momento:d.get('momento')||'',mensagem:'',consentimento:'sim',origem_clique:'lista-mentoria',pagina:location.href.split('?')[0],referrer:document.referrer||''};
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){c[k]=q.get(k)||'';});
+    bt.disabled=true;bt.textContent='Enviando…';
+    (NO_AR?fetch(URL_LEADS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(c)}):Promise.resolve(window.__simulado=c)).then(function(){
+      f.hidden=true;document.getElementById('topo').hidden=true;ok.hidden=false;ok.focus();
+    }).catch(function(){bt.disabled=false;bt.textContent='Quero entrar na lista';er.textContent='Não conseguimos enviar agora. Tente de novo em instantes.';er.hidden=false;});
+  });
+})();
+</script>
+</body>
+</html>
